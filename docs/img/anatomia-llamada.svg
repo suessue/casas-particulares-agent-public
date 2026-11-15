@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" font-family="Segoe UI, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">What you pay for in every call to the model</title>
+  <desc id="d">Bar showing the 5,725 input tokens of one measured call: tool definitions 3,200, instructions 1,600, skill 770, and message plus case state 150.</desc>
+  <rect width="860" height="330" fill="#ffffff"/>
+  <text x="30" y="38" font-size="20" font-weight="700" fill="#1f2933">What you pay for in every call to the model</text>
+  <text x="30" y="62" font-size="14" fill="#52606d">One measured call: 5,725 input tokens (approximate split, by the size of each part)</text>
+
+  <!-- bar: 800 px = 5,725 tokens -->
+  <rect x="30" y="90" width="447" height="64" fill="#b45309"/>
+  <rect x="477" y="90" width="224" height="64" fill="#1d4ed8"/>
+  <rect x="701" y="90" width="108" height="64" fill="#0f766e"/>
+  <rect x="809" y="90" width="21" height="64" fill="#6b21a8"/>
+
+  <text x="253" y="118" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Definitions of the 8 tools</text>
+  <text x="253" y="140" font-size="14" fill="#ffffff" text-anchor="middle">≈ 3,200 tokens · 56%</text>
+  <text x="589" y="118" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Instructions</text>
+  <text x="589" y="140" font-size="14" fill="#ffffff" text-anchor="middle">≈ 1,600 · 28%</text>
+  <text x="755" y="118" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Skill</text>
+  <text x="755" y="140" font-size="14" fill="#ffffff" text-anchor="middle">≈ 770 · 13%</text>
+
+  <line x1="819" y1="154" x2="819" y2="178" stroke="#6b21a8" stroke-width="2"/>
+  <text x="830" y="196" font-size="14" fill="#6b21a8" text-anchor="end" font-weight="700">Your message + case state: ≈ 150 tokens · 3%</text>
+
+  <!-- bracket: fixed part -->
+  <path d="M30 172 v10 h779 v-10" fill="none" stroke="#1f2933" stroke-width="2"/>
+  <text x="30" y="228" font-size="15" font-weight="700" fill="#1f2933">Fixed part: paid on EVERY call, even when the question is one line long</text>
+
+  <rect x="30" y="250" width="800" height="58" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="46" y="274" font-size="14" fill="#1f2933">At US$ 2 per million tokens, the fixed part costs ≈ US$ 0.011 per call.</text>
+  <text x="46" y="296" font-size="14" fill="#1f2933">With prompt caching (US$ 0.10 per million when re-read) it would drop to ≈ US$ 0.0006: about 20 times less.</text>
+</svg>

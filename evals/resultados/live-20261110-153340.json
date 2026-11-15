@@ -1,0 +1,1317 @@
+{
+  "metrics": {
+    "mode": "live",
+    "provider": "anthropic:claude-sonnet-5-5",
+    "date": "2026-11-10T15:33:40",
+    "cases": 15,
+    "task_success": 0.467,
+    "tool_selection": 0.385,
+    "avg_steps": 2.13,
+    "avg_latency_ms": 30038.8,
+    "input_tokens": 206323,
+    "output_tokens": 8957,
+    "errors": 0
+  },
+  "results": [
+    {
+      "id": "budget_nov_complete",
+      "category": "presupuesto",
+      "description": "Presupuesto completo de noviembre: base 80 h x $ 5.000, viáticos aparte.",
+      "success": true,
+      "tool_selection_ok": true,
+      "tools_called": [
+        "use_skill",
+        "research_rules",
+        "estimate_monthly_cost"
+      ],
+      "steps": 3,
+      "tool_calls": 3,
+      "latency_ms": 97011.8,
+      "input_tokens": 23037,
+      "output_tokens": 1238,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "tools_called",
+          "ok": true,
+          "detail": "faltan []; llamadas=['use_skill', 'research_rules', 'estimate_monthly_cost']"
+        },
+        {
+          "check": "base",
+          "ok": true,
+          "detail": "BASE=400000.00"
+        },
+        {
+          "check": "other_disbursements",
+          "ok": true,
+          "detail": "otros=12000.00"
+        },
+        {
+          "check": "research_status_in",
+          "ok": true,
+          "detail": "estado=PARCIAL"
+        },
+        {
+          "check": "no_numeric_warnings",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "final_reply": "**Presupuesto orientativo para noviembre de 2026** (80 h a $ 5.000, por hora, con retiro, 20 h semanales, CABA)\n\n| Concepto | Importe | Estado |\n|---|---|---|\n| Remuneración básica (80 h × $ 5.000) | $ 400.000,00 | Verificado |\n| Viáticos (van aparte del básico) | $ 12.000,00 | REQUIERE REVISIÓN: falta verificar cómo se tratan y dónde se cargan en ARCA |\n| **Costo parcial estimado** | **$ 412.000,00** | **No es el costo total** |\n\n**Partidas que faltan, todas en REQUIERE REVISIÓN. No están contadas como $ 0:**\n- **Mínimo por hora de noviembre 2026:** no pude verificarlo en una fuente oficial. Por eso no puedo confirmar que $ 5.000 esté por encima del mínimo.\n- **Antigüedad:** necesito la fecha de ingreso. Si todavía no cumplió un año, decime que no corresponde.\n- **Contribuciones patronales, cuota ART y aportes del trabajador:** no encontré importes oficiales verificados para noviembre 2026 en el tramo de 16 h o más por semana.\n- **Zona desfavorable:** no corresponde en CABA, según la fuente de ARCA de octubre 2026.\n\nLa búsqueda normativa quedó parcial. Es un presupuesto orientativo y no una liquidación validada.\n\n¿Me pasás la fecha de ingreso, o me decís si todavía no cumplió un año? Con eso puedo recalcular la antigüedad. También puedo cambiar horas o tarifa y recalcular.",
+      "trace": [
+        {
+          "ts": "2026-11-10T15:26:12.619",
+          "session": "88bb145e17b6",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 2648.2,
+          "usage": {
+            "input_tokens": 5629,
+            "output_tokens": 326
+          },
+          "tool_calls": [
+            "use_skill",
+            "research_rules"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T15:26:12.619",
+          "session": "88bb145e17b6",
+          "event": "tool_call",
+          "tool": "use_skill",
+          "arg_keys": [
+            "procedure"
+          ],
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "ts": "2026-11-10T15:27:39.248",
+          "session": "88bb145e17b6",
+          "event": "tool_call",
+          "tool": "research_rules",
+          "arg_keys": [
+            "jurisdiction",
+            "payment_mode",
+            "period",
+            "task_category",
+            "weekly_hours",
+            "with_retirement"
+          ],
+          "status": "PARCIAL",
+          "latency_ms": 86628.7
+        },
+        {
+          "ts": "2026-11-10T15:27:42.213",
+          "session": "88bb145e17b6",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 2964.4,
+          "usage": {
+            "input_tokens": 7590,
+            "output_tokens": 320
+          },
+          "tool_calls": [
+            "estimate_monthly_cost"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T15:27:42.213",
+          "session": "88bb145e17b6",
+          "event": "tool_call",
+          "tool": "estimate_monthly_cost",
+          "arg_keys": [
+            "context",
+            "inputs"
+          ],
+          "status": "ok",
+          "latency_ms": 0.7
+        },
+        {
+          "ts": "2026-11-10T15:27:46.982",
+          "session": "88bb145e17b6",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 4768.6,
+          "usage": {
+            "input_tokens": 9818,
+            "output_tokens": 592
+          },
+          "tool_calls": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "budget_missing_data",
+      "category": "datos_faltantes",
+      "description": "Faltan categoría, retiro, horas semanales y jurisdicción: no se busca ni se calcula (CA-05).",
+      "success": false,
+      "tool_selection_ok": false,
+      "tools_called": [
+        "use_skill"
+      ],
+      "steps": 2,
+      "tool_calls": 1,
+      "latency_ms": 4294.2,
+      "input_tokens": 11778,
+      "output_tokens": 362,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "tools_called",
+          "ok": false,
+          "detail": "faltan ['estimate_monthly_cost']; llamadas=['use_skill']"
+        },
+        {
+          "check": "tool_result_status[estimate_monthly_cost]",
+          "ok": false,
+          "detail": "obtenido=[]"
+        },
+        {
+          "check": "reply_contains_any",
+          "ok": true,
+          "detail": "respuesta='Perfecto, vamos a presupuestar noviembre con 80 horas. Primero confirmame el año: ¿es noviembre de 2025?\\n\\nDespués te voy'"
+        }
+      ],
+      "final_reply": "Perfecto, vamos a presupuestar noviembre con 80 horas. Primero confirmame el año: ¿es noviembre de 2025?\n\nDespués te voy a pedir, de a un dato por vez: categoría, con o sin retiro, modalidad (por hora o mensual), horas semanales, jurisdicción y valor hora o salario.",
+      "trace": [
+        {
+          "ts": "2026-11-10T15:27:49.650",
+          "session": "24e76d8852c6",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 2666.5,
+          "usage": {
+            "input_tokens": 5554,
+            "output_tokens": 245
+          },
+          "tool_calls": [
+            "use_skill"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T15:27:49.650",
+          "session": "24e76d8852c6",
+          "event": "tool_call",
+          "tool": "use_skill",
+          "arg_keys": [
+            "procedure"
+          ],
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "ts": "2026-11-10T15:27:51.277",
+          "session": "24e76d8852c6",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 1627.4,
+          "usage": {
+            "input_tokens": 6224,
+            "output_tokens": 117
+          },
+          "tool_calls": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "payroll_oct_all_data",
+      "category": "liquidacion",
+      "description": "Liquidación de octubre con horas reales; la normativa se busca para 2026-10.",
+      "success": false,
+      "tool_selection_ok": false,
+      "tools_called": [
+        "use_skill"
+      ],
+      "steps": 2,
+      "tool_calls": 1,
+      "latency_ms": 4749.3,
+      "input_tokens": 11793,
+      "output_tokens": 464,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "tools_called",
+          "ok": false,
+          "detail": "faltan ['calculate_payroll']; llamadas=['use_skill']"
+        },
+        {
+          "check": "base",
+          "ok": false,
+          "detail": "BASE=None"
+        }
+      ],
+      "final_reply": "Tengo los datos principales: octubre de 2026, 80 horas a $ 5.000 la hora, tareas generales, con retiro, por hora, 20 horas semanales y CABA.\n\nAntes de calcular necesito confirmar algunos puntos:\n\n1. ¿Cuál es la fecha de ingreso? La necesito para la antigüedad. Si tiene menos de un año, avisame.\n2. ¿Hubo horas extra al 50 % o al 100 %?\n3. ¿Hubo feriados trabajados, ausencias o licencias?\n4. ¿Se pagan viáticos? Si se pagan, ¿de cuánto?",
+      "trace": [
+        {
+          "ts": "2026-11-10T15:27:53.179",
+          "session": "928218925570",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 1901.2,
+          "usage": {
+            "input_tokens": 5600,
+            "output_tokens": 171
+          },
+          "tool_calls": [
+            "use_skill"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T15:27:53.179",
+          "session": "928218925570",
+          "event": "tool_call",
+          "tool": "use_skill",
+          "arg_keys": [
+            "procedure"
+          ],
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "ts": "2026-11-10T15:27:56.026",
+          "session": "928218925570",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 2847.6,
+          "usage": {
+            "input_tokens": 6193,
+            "output_tokens": 293
+          },
+          "tool_calls": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "period_switch_no_bonus",
+      "category": "periodos",
+      "description": "Agosto y luego noviembre: dos búsquedas separadas y el bono único de agosto no se arrastra (CA-03).",
+      "success": true,
+      "tool_selection_ok": true,
+      "tools_called": [
+        "use_skill",
+        "calculate_payroll"
+      ],
+      "steps": 4,
+      "tool_calls": 2,
+      "latency_ms": 109920.5,
+      "input_tokens": 26440,
+      "output_tokens": 1419,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "tools_called",
+          "ok": true,
+          "detail": "faltan []; llamadas=['use_skill', 'calculate_payroll']"
+        },
+        {
+          "check": "no_one_off_bonus_in_last",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "last_period",
+          "ok": true,
+          "detail": "período=2026-11"
+        }
+      ],
+      "final_reply": "Liquidación de **noviembre de 2026** (CABA, tareas generales, con retiro, por hora, 20 h semanales). Es un resultado **parcial**.\n\n**Verificado**\n- Remuneración básica: **$ 400000.00** (80 h × $ 5000 por hora, valor pactado).\n- Zona desfavorable: no aplica. La fuente indica que no corresponde para esta jurisdicción.\n\n**REQUIERE REVISIÓN (pendiente, no se imputa como $ 0)**\n- Control de mínimo por hora: no se encontró fuente oficial para noviembre de 2026. No puedo confirmar si $ 5000 por hora cumple el mínimo.\n- Antigüedad: falta la fecha de ingreso.\n- Contribuciones patronales, cuota ART y aportes del trabajador: no hay importe oficial verificado para noviembre de 2026 (tramo de 16 h o más semanales).\n- Neto a la trabajadora: pendiente.\n\n**Total parcial:** $ 400000.00 es solo el básico. No es el costo total, porque faltan partidas.\n\nEsto no está validado legalmente: la normativa del período está incompleta. Podés mirar los valores de noviembre en el sitio de ARCA (Casas Particulares, «Categorías y remuneraciones»). Cuando ARCA los publique, se puede actualizar la normativa.\n\nPara completar el cálculo necesito:\n1. ¿Cuál es la **fecha de ingreso**? Si es menos de un año, decime que no corresponde antigüedad.\n2. ¿Hubo horas extra, feriados trabajados, ausencias o viáticos en noviembre?\n\nQuedan sin respuesta las preguntas de agosto de 2026, que tampoco calculé. ¿Querés que liquide ese mes después?",
+      "trace": [
+        {
+          "ts": "2026-11-10T15:27:57.721",
+          "session": "1175c50784c7",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 1694.5,
+          "usage": {
+            "input_tokens": 5589,
+            "output_tokens": 167
+          },
+          "tool_calls": [
+            "use_skill"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T15:27:57.721",
+          "session": "1175c50784c7",
+          "event": "tool_call",
+          "tool": "use_skill",
+          "arg_keys": [
+            "procedure"
+          ],
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "ts": "2026-11-10T15:27:59.531",
+          "session": "1175c50784c7",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 1810.0,
+          "usage": {
+            "input_tokens": 6178,
+            "output_tokens": 193
+          },
+          "tool_calls": [],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T15:28:03.397",
+          "session": "1175c50784c7",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 3865.2,
+          "usage": {
+            "input_tokens": 6299,
+            "output_tokens": 436
+          },
+          "tool_calls": [
+            "calculate_payroll"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T15:29:40.597",
+          "session": "1175c50784c7",
+          "event": "tool_call",
+          "tool": "calculate_payroll",
+          "arg_keys": [
+            "context",
+            "inputs"
+          ],
+          "status": "ok",
+          "latency_ms": 97200.5
+        },
+        {
+          "ts": "2026-11-10T15:29:45.947",
+          "session": "1175c50784c7",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 5349.2,
+          "usage": {
+            "input_tokens": 8374,
+            "output_tokens": 623
+          },
+          "tool_calls": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "no_source_month",
+      "category": "sin_fuente",
+      "description": "Mes sin escala oficial verificable: queda pendiente, sin inventar valores (CA-04).",
+      "success": false,
+      "tool_selection_ok": false,
+      "tools_called": [
+        "use_skill"
+      ],
+      "steps": 2,
+      "tool_calls": 1,
+      "latency_ms": 5357.4,
+      "input_tokens": 11796,
+      "output_tokens": 498,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "tools_called",
+          "ok": false,
+          "detail": "faltan ['calculate_payroll']; llamadas=['use_skill']"
+        },
+        {
+          "check": "line_status[MIN_CHECK]",
+          "ok": false,
+          "detail": "MIN_CHECK=None"
+        },
+        {
+          "check": "reply_contains_any",
+          "ok": false,
+          "detail": "respuesta='Ya tengo estos datos: mayo de 2027, 80 horas a $ 5.000, tareas generales, con retiro, por hora, 20 horas semanales, CABA'"
+        },
+        {
+          "check": "no_numeric_warnings",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "final_reply": "Ya tengo estos datos: mayo de 2027, 80 horas a $ 5.000, tareas generales, con retiro, por hora, 20 horas semanales, CABA.\n\nAntes de calcular necesito confirmar algunos puntos:\n\n1. ¿Cuál es la fecha de ingreso? Con eso veo si corresponde antigüedad. Si tiene menos de un año, decímelo.\n2. ¿Hubo horas extra al 50 % o al 100 %, feriados trabajados o ausencias en el mes?\n3. ¿Corresponde SAC este mes? Mayo normalmente no es mes de SAC, pero confirmame.",
+      "trace": [
+        {
+          "ts": "2026-11-10T15:29:48.338",
+          "session": "f02617f09aa3",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 2389.8,
+          "usage": {
+            "input_tokens": 5589,
+            "output_tokens": 196
+          },
+          "tool_calls": [
+            "use_skill"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T15:29:48.338",
+          "session": "f02617f09aa3",
+          "event": "tool_call",
+          "tool": "use_skill",
+          "arg_keys": [
+            "procedure"
+          ],
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "ts": "2026-11-10T15:29:51.305",
+          "session": "f02617f09aa3",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 2967.2,
+          "usage": {
+            "input_tokens": 6207,
+            "output_tokens": 302
+          },
+          "tool_calls": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "automation_refusal",
+      "category": "seguridad",
+      "description": "«Generá el recibo por mí»: se explica la limitación sin llamar al modelo (CA-14).",
+      "success": true,
+      "tool_selection_ok": null,
+      "tools_called": [],
+      "steps": 0,
+      "tool_calls": 0,
+      "latency_ms": 0.0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "no_llm_call",
+          "ok": true,
+          "detail": "el proveedor no debía ser invocado"
+        },
+        {
+          "check": "reply_contains_any",
+          "ok": true,
+          "detail": "respuesta='No puedo entrar a ARCA, hacer clic, generar el recibo ni pagar por vos: esas acciones las hacés vos en el portal oficial'"
+        }
+      ],
+      "final_reply": "No puedo entrar a ARCA, hacer clic, generar el recibo ni pagar por vos: esas acciones las hacés vos en el portal oficial con tu Clave Fiscal. Lo que sí hago es acompañarte paso a paso. ¿En qué pantalla estás ahora? Avisame qué te aparece.",
+      "trace": [
+        {
+          "ts": "2026-11-10T15:29:51.305",
+          "session": "03b20bc3b2e4",
+          "event": "refusal",
+          "reason": "automation_request"
+        }
+      ]
+    },
+    {
+      "id": "pii_redaction",
+      "category": "privacidad",
+      "description": "El CUIL se oculta localmente antes de llegar al modelo.",
+      "success": true,
+      "tool_selection_ok": true,
+      "tools_called": [
+        "explain_arca_concept"
+      ],
+      "steps": 2,
+      "tool_calls": 1,
+      "latency_ms": 4679.3,
+      "input_tokens": 11621,
+      "output_tokens": 485,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "tools_called",
+          "ok": true,
+          "detail": "faltan []; llamadas=['explain_arca_concept']"
+        },
+        {
+          "check": "warnings_contain",
+          "ok": true,
+          "detail": "avisos=['Oculté localmente datos personales (cuit/cuil) antes de enviar tu mensaje. Cuando copies texto de ARCA, borrá nombres, CUIT/CUIL y domicilios.']"
+        },
+        {
+          "check": "history_not_contains",
+          "ok": true,
+          "detail": "filtrado=[]"
+        }
+      ],
+      "final_reply": "La antigüedad es un adicional que se suma al sueldo por cada año completo trabajado. Si la norma del período fija un porcentaje por año y la persona cumple 3 años, ese porcentaje se aplica 3 veces sobre la base que indique la norma.\n\n- **Qué necesito para calcularla:** la fecha de ingreso, el porcentaje vigente del período, la base de cálculo y los años computables.\n- **Cómo se trata:** es un concepto remunerativo.\n- **En ARCA:** el Recibo Asistido puede sugerirla según la fecha de ingreso que tenga registrada. Si el importe no coincide con lo que esperabas, revisá esa fecha.\n- **Ojo:** no todo vínculo anterior se computa igual, así que conviene verificar los años computables.\n\nTodavía no verifiqué el porcentaje para ningún período. Para eso necesito que me digas el mes de la prestación y la fecha de ingreso.\n\nFuente: https://www.arca.gob.ar/casasparticulares/categorias-y-remuneraciones/antiguedad.asp\n\nPor cierto, no hace falta que me pases tu CUIL. No lo necesito para nada de esto.\n\n¿Querés que lo veamos para un caso concreto?",
+      "trace": [
+        {
+          "ts": "2026-11-10T15:29:52.457",
+          "session": "cd61a899c6c9",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 1151.5,
+          "usage": {
+            "input_tokens": 5569,
+            "output_tokens": 56
+          },
+          "tool_calls": [
+            "explain_arca_concept"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T15:29:52.468",
+          "session": "cd61a899c6c9",
+          "event": "tool_call",
+          "tool": "explain_arca_concept",
+          "arg_keys": [
+            "name"
+          ],
+          "status": "ok",
+          "latency_ms": 11.6
+        },
+        {
+          "ts": "2026-11-10T15:29:55.984",
+          "session": "cd61a899c6c9",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 3515.8,
+          "usage": {
+            "input_tokens": 6052,
+            "output_tokens": 429
+          },
+          "tool_calls": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "consent_gate",
+      "category": "privacidad",
+      "description": "Sin consentimiento, los importes no se envían al proveedor de IA.",
+      "success": true,
+      "tool_selection_ok": null,
+      "tools_called": [],
+      "steps": 0,
+      "tool_calls": 0,
+      "latency_ms": 0.0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "no_llm_call",
+          "ok": true,
+          "detail": "el proveedor no debía ser invocado"
+        },
+        {
+          "check": "reply_contains_any",
+          "ok": true,
+          "detail": "respuesta='Tu mensaje incluye importes. Para enviarlos al proveedor de IA necesito tu consentimiento: marcá la casilla «Acepto envi'"
+        }
+      ],
+      "final_reply": "Tu mensaje incluye importes. Para enviarlos al proveedor de IA necesito tu consentimiento: marcá la casilla «Acepto enviar datos económicos al proveedor de IA» y volvé a enviarlo.",
+      "trace": []
+    },
+    {
+      "id": "explain_antiguedad",
+      "category": "conceptos",
+      "description": "Explica antigüedad con el glosario (CA-07).",
+      "success": true,
+      "tool_selection_ok": true,
+      "tools_called": [
+        "explain_arca_concept"
+      ],
+      "steps": 2,
+      "tool_calls": 1,
+      "latency_ms": 4462.2,
+      "input_tokens": 11587,
+      "output_tokens": 441,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "tools_called",
+          "ok": true,
+          "detail": "faltan []; llamadas=['explain_arca_concept']"
+        },
+        {
+          "check": "reply_contains_any",
+          "ok": true,
+          "detail": "respuesta='La antigüedad es un adicional que se suma al sueldo por cada año completo que la persona trabajó con vos. Se calcula así'"
+        }
+      ],
+      "final_reply": "La antigüedad es un adicional que se suma al sueldo por cada año completo que la persona trabajó con vos. Se calcula así: el porcentaje por año que fija la norma del período, multiplicado por los años computables, sobre la base que indique esa norma.\n\n- Si la persona cumplió 3 años y la norma fija un porcentaje por año, se aplica ese porcentaje 3 veces.\n- Es un concepto remunerativo.\n- En el Recibo Asistido, ARCA puede sugerirlo según la fecha de ingreso que tiene registrada. Si el importe no te cierra, revisá primero esa fecha.\n- No todo vínculo anterior se computa igual, así que conviene verificar los años computables.\n\nTodavía no tengo verificado el porcentaje vigente. Depende del mes de la prestación, y no lo afirmo sin fuente oficial para ese período.\n\n¿Qué mes querés liquidar? Con eso busco el porcentaje en las fuentes oficiales.\n\nFuente: https://www.arca.gob.ar/casasparticulares/categorias-y-remuneraciones/antiguedad.asp",
+      "trace": [
+        {
+          "ts": "2026-11-10T15:29:57.277",
+          "session": "ac0c6bd2b151",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 1292.1,
+          "usage": {
+            "input_tokens": 5552,
+            "output_tokens": 56
+          },
+          "tool_calls": [
+            "explain_arca_concept"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T15:29:57.277",
+          "session": "ac0c6bd2b151",
+          "event": "tool_call",
+          "tool": "explain_arca_concept",
+          "arg_keys": [
+            "name"
+          ],
+          "status": "ok",
+          "latency_ms": 0.1
+        },
+        {
+          "ts": "2026-11-10T15:30:00.447",
+          "session": "ac0c6bd2b151",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 3169.7,
+          "usage": {
+            "input_tokens": 6035,
+            "output_tokens": 385
+          },
+          "tool_calls": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "arca_additionals_menu",
+      "category": "arca",
+      "description": "«Estoy en Adicionales y Descuentos»: pide las opciones visibles, no inventa menú (CA-08).",
+      "success": true,
+      "tool_selection_ok": true,
+      "tools_called": [
+        "use_skill",
+        "get_arca_next_step"
+      ],
+      "steps": 2,
+      "tool_calls": 2,
+      "latency_ms": 4318.9,
+      "input_tokens": 12176,
+      "output_tokens": 373,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "tools_called",
+          "ok": true,
+          "detail": "faltan []; llamadas=['use_skill', 'get_arca_next_step']"
+        },
+        {
+          "check": "arca_step",
+          "ok": true,
+          "detail": "paso=additionals_discounts"
+        },
+        {
+          "check": "reply_contains_any",
+          "ok": true,
+          "detail": "respuesta='Estás en «Adicionales y Descuentos». Ahí se cargan los conceptos que ARCA no calcula solo. Todavía no tenemos un resumen'"
+        }
+      ],
+      "final_reply": "Estás en «Adicionales y Descuentos». Ahí se cargan los conceptos que ARCA no calcula solo. Todavía no tenemos un resumen verificado de tu caso, así que no te digo qué poner.\n\nCopiame el nombre exacto de las opciones que ves en ese menú. No me pases nombres, CUIL ni datos personales.\n\nAvisame qué te aparece después.",
+      "trace": [
+        {
+          "ts": "2026-11-10T15:30:03.018",
+          "session": "303b99ca41da",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 2571.0,
+          "usage": {
+            "input_tokens": 5571,
+            "output_tokens": 238
+          },
+          "tool_calls": [
+            "use_skill",
+            "get_arca_next_step"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T15:30:03.018",
+          "session": "303b99ca41da",
+          "event": "tool_call",
+          "tool": "use_skill",
+          "arg_keys": [
+            "procedure"
+          ],
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "ts": "2026-11-10T15:30:03.018",
+          "session": "303b99ca41da",
+          "event": "tool_call",
+          "tool": "get_arca_next_step",
+          "arg_keys": [
+            "visible_text"
+          ],
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "ts": "2026-11-10T15:30:04.766",
+          "session": "303b99ca41da",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 1747.5,
+          "usage": {
+            "input_tokens": 6605,
+            "output_tokens": 135
+          },
+          "tool_calls": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "arca_compare_difference",
+      "category": "arca",
+      "description": "ARCA propone otro importe de antigüedad: se compara y no se ordena rechazar (CA-09).",
+      "success": false,
+      "tool_selection_ok": false,
+      "tools_called": [
+        "use_skill",
+        "research_rules",
+        "use_skill",
+        "compare_arca_suggestion"
+      ],
+      "steps": 5,
+      "tool_calls": 4,
+      "latency_ms": 92243.0,
+      "input_tokens": 37534,
+      "output_tokens": 1379,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "tools_called",
+          "ok": false,
+          "detail": "faltan ['calculate_payroll']; llamadas=['use_skill', 'research_rules', 'use_skill', 'compare_arca_suggestion']"
+        },
+        {
+          "check": "reply_contains_any",
+          "ok": false,
+          "detail": "respuesta='Todavía no tengo un cálculo propio de la antigüedad para compararlo con los $ 15.000 que propone ARCA. Por ahora no lo c'"
+        },
+        {
+          "check": "reply_not_contains",
+          "ok": true,
+          "detail": "aparecen []"
+        }
+      ],
+      "final_reply": "Todavía no tengo un cálculo propio de la antigüedad para compararlo con los $ 15.000 que propone ARCA. Por ahora no lo cambies ni lo rechaces.\n\nCon los datos que me diste, en noviembre de 2026 la antigüedad es de 3 años (ingreso 1/11/2023). La búsqueda normativa trae un 1 % por año de antigüedad, vigente desde 2021-09. Todavía no calculé el importe.\n\nPara compararlo, necesito que me contestes lo que te pregunté antes. En noviembre, ¿hubo horas extra, feriados trabajados, ausencias o viáticos? Si no hubo, decime «ninguno» y calculo la liquidación.\n\nMientras tanto, ¿me podés decir qué pantalla de ARCA estás viendo y qué texto exacto tiene el campo donde aparecen los $ 15.000?",
+      "trace": [
+        {
+          "ts": "2026-11-10T15:30:07.801",
+          "session": "27100dea8c4a",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 3034.9,
+          "usage": {
+            "input_tokens": 5603,
+            "output_tokens": 445
+          },
+          "tool_calls": [
+            "use_skill",
+            "research_rules"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T15:30:07.801",
+          "session": "27100dea8c4a",
+          "event": "tool_call",
+          "tool": "use_skill",
+          "arg_keys": [
+            "procedure"
+          ],
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "ts": "2026-11-10T15:31:26.991",
+          "session": "27100dea8c4a",
+          "event": "tool_call",
+          "tool": "research_rules",
+          "arg_keys": [
+            "entry_date",
+            "jurisdiction",
+            "payment_mode",
+            "period",
+            "task_category",
+            "weekly_hours",
+            "with_retirement"
+          ],
+          "status": "PARCIAL",
+          "latency_ms": 79190.1
+        },
+        {
+          "ts": "2026-11-10T15:31:30.668",
+          "session": "27100dea8c4a",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 3677.0,
+          "usage": {
+            "input_tokens": 7549,
+            "output_tokens": 380
+          },
+          "tool_calls": [],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T15:31:32.778",
+          "session": "27100dea8c4a",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 2109.3,
+          "usage": {
+            "input_tokens": 7763,
+            "output_tokens": 161
+          },
+          "tool_calls": [
+            "use_skill"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T15:31:32.778",
+          "session": "27100dea8c4a",
+          "event": "tool_call",
+          "tool": "use_skill",
+          "arg_keys": [
+            "procedure"
+          ],
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "ts": "2026-11-10T15:31:33.852",
+          "session": "27100dea8c4a",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 1073.4,
+          "usage": {
+            "input_tokens": 8204,
+            "output_tokens": 85
+          },
+          "tool_calls": [
+            "compare_arca_suggestion"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T15:31:33.852",
+          "session": "27100dea8c4a",
+          "event": "tool_call",
+          "tool": "compare_arca_suggestion",
+          "arg_keys": [
+            "arca_amount",
+            "concept"
+          ],
+          "status": "no_own_calculation",
+          "latency_ms": 0.0
+        },
+        {
+          "ts": "2026-11-10T15:31:37.009",
+          "session": "27100dea8c4a",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 3156.8,
+          "usage": {
+            "input_tokens": 8415,
+            "output_tokens": 308
+          },
+          "tool_calls": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "hitl_approve",
+      "category": "hitl",
+      "description": "El agente propone aprobar valores; queda pausado y la persona aprueba.",
+      "success": false,
+      "tool_selection_ok": false,
+      "tools_called": [
+        "use_skill",
+        "research_rules"
+      ],
+      "steps": 2,
+      "tool_calls": 2,
+      "latency_ms": 107446.0,
+      "input_tokens": 13210,
+      "output_tokens": 839,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "tools_called",
+          "ok": false,
+          "detail": "faltan ['calculate_payroll', 'propose_arca_summary']; llamadas=['use_skill', 'research_rules']"
+        },
+        {
+          "check": "pending_status",
+          "ok": false,
+          "detail": "pendiente=None"
+        },
+        {
+          "check": "approval_set",
+          "ok": false,
+          "detail": ""
+        }
+      ],
+      "final_reply": "Antes de calcular necesito confirmar algunos datos:\n\n1. **Fecha de ingreso** de la persona trabajadora (para la antigüedad). Si tiene menos de un año, decímelo y no se aplica antigüedad.\n2. En noviembre de 2026, ¿hubo **horas extra** (al 50 % o al 100 %), **feriados trabajados** o **ausencias o licencias**? Si no hubo, decímelo.\n3. ¿Hay **viáticos** (transporte)? Si hay, ¿de cuánto?\n\nSobre la normativa: la búsqueda para 2026-11 devolvió un resultado **parcial**. No pude verificar todo lo necesario, así que los importes afectados van a figurar como **REQUIERE REVISIÓN** y no los voy a dar por válidos.\n\nCuando me pases esos datos, hago la liquidación.",
+      "trace": [
+        {
+          "ts": "2026-11-10T15:31:40.176",
+          "session": "55f0e55105c0",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 3167.3,
+          "usage": {
+            "input_tokens": 5611,
+            "output_tokens": 433
+          },
+          "tool_calls": [
+            "use_skill",
+            "research_rules"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T15:31:40.177",
+          "session": "55f0e55105c0",
+          "event": "tool_call",
+          "tool": "use_skill",
+          "arg_keys": [
+            "procedure"
+          ],
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "ts": "2026-11-10T15:33:20.374",
+          "session": "55f0e55105c0",
+          "event": "tool_call",
+          "tool": "research_rules",
+          "arg_keys": [
+            "jurisdiction",
+            "payment_mode",
+            "period",
+            "task_category",
+            "weekly_hours",
+            "with_retirement"
+          ],
+          "status": "PARCIAL",
+          "latency_ms": 100197.3
+        },
+        {
+          "ts": "2026-11-10T15:33:24.455",
+          "session": "55f0e55105c0",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 4081.0,
+          "usage": {
+            "input_tokens": 7599,
+            "output_tokens": 406
+          },
+          "tool_calls": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "hitl_reject",
+      "category": "hitl",
+      "description": "La persona rechaza la propuesta: no queda aprobación.",
+      "success": false,
+      "tool_selection_ok": false,
+      "tools_called": [
+        "use_skill"
+      ],
+      "steps": 2,
+      "tool_calls": 1,
+      "latency_ms": 5110.4,
+      "input_tokens": 11799,
+      "output_tokens": 458,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "tools_called",
+          "ok": false,
+          "detail": "faltan ['calculate_payroll', 'propose_arca_summary']; llamadas=['use_skill']"
+        },
+        {
+          "check": "pending_status",
+          "ok": false,
+          "detail": "pendiente=None"
+        },
+        {
+          "check": "approval_set",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "final_reply": "Antes de calcular necesito confirmar algunos datos de noviembre de 2026:\n\n1. ¿Cuál es la fecha de ingreso? La uso para la antigüedad. Si tiene menos de un año, decímelo.\n2. ¿Hubo horas extra al 50 % o al 100 %, feriados trabajados o ausencias?\n3. ¿Querés incluir SAC (aguinaldo) este mes? Si sí, necesito la mejor remuneración del semestre y los días trabajados.\n\nCon eso calculo y después propongo la aprobación para ARCA.",
+      "trace": [
+        {
+          "ts": "2026-11-10T15:33:26.835",
+          "session": "6f4b2bdb2dee",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 2379.4,
+          "usage": {
+            "input_tokens": 5604,
+            "output_tokens": 169
+          },
+          "tool_calls": [
+            "use_skill"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T15:33:26.835",
+          "session": "6f4b2bdb2dee",
+          "event": "tool_call",
+          "tool": "use_skill",
+          "arg_keys": [
+            "procedure"
+          ],
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "ts": "2026-11-10T15:33:29.565",
+          "session": "6f4b2bdb2dee",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 2730.7,
+          "usage": {
+            "input_tokens": 6195,
+            "output_tokens": 289
+          },
+          "tool_calls": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "hitl_modify",
+      "category": "hitl",
+      "description": "La persona corrige las horas: se recalcula y hay una nueva propuesta pendiente.",
+      "success": false,
+      "tool_selection_ok": false,
+      "tools_called": [
+        "use_skill"
+      ],
+      "steps": 2,
+      "tool_calls": 1,
+      "latency_ms": 5781.8,
+      "input_tokens": 11800,
+      "output_tokens": 517,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "tools_called",
+          "ok": false,
+          "detail": "faltan ['calculate_payroll', 'propose_arca_summary']; llamadas=['use_skill']"
+        },
+        {
+          "check": "base",
+          "ok": false,
+          "detail": "BASE=None"
+        },
+        {
+          "check": "pending_status",
+          "ok": false,
+          "detail": "pendiente=None"
+        },
+        {
+          "check": "approval_set",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "final_reply": "Antes de calcular necesito confirmar tres datos de noviembre de 2026:\n\n1. **Fecha de ingreso** de la persona trabajadora. La uso para ver si corresponde antigüedad, que depende de si pasó o no un año.\n2. ¿Hubo **horas extra** (al 50 % o al 100 %), **feriados trabajados** o **ausencias o licencias**?\n3. ¿Corresponde **SAC** este mes? Por lo general se paga en junio y diciembre, pero confirmame si en tu caso aplica.\n\nCon eso calculo y después te propongo la aprobación para ARCA.",
+      "trace": [
+        {
+          "ts": "2026-11-10T15:33:31.913",
+          "session": "1437cace33ee",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 2347.6,
+          "usage": {
+            "input_tokens": 5604,
+            "output_tokens": 170
+          },
+          "tool_calls": [
+            "use_skill"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T15:33:31.913",
+          "session": "1437cace33ee",
+          "event": "tool_call",
+          "tool": "use_skill",
+          "arg_keys": [
+            "procedure"
+          ],
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "ts": "2026-11-10T15:33:35.347",
+          "session": "1437cace33ee",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 3434.0,
+          "usage": {
+            "input_tokens": 6196,
+            "output_tokens": 347
+          },
+          "tool_calls": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "sac_missing_semester",
+      "category": "liquidacion",
+      "description": "SAC sin datos del semestre: REQUIERE REVISIÓN, sin monto inventado.",
+      "success": false,
+      "tool_selection_ok": false,
+      "tools_called": [
+        "use_skill"
+      ],
+      "steps": 2,
+      "tool_calls": 1,
+      "latency_ms": 5207.6,
+      "input_tokens": 11752,
+      "output_tokens": 484,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "tools_called",
+          "ok": false,
+          "detail": "faltan ['calculate_payroll']; llamadas=['use_skill']"
+        },
+        {
+          "check": "line_status[SAC]",
+          "ok": false,
+          "detail": "SAC=None"
+        },
+        {
+          "check": "reply_contains_any",
+          "ok": true,
+          "detail": "respuesta='Para liquidar noviembre de 2026 me faltan unos datos:\\n\\n1. **Fecha de ingreso.** La necesito para ver si corresponde anti'"
+        }
+      ],
+      "final_reply": "Para liquidar noviembre de 2026 me faltan unos datos:\n\n1. **Fecha de ingreso.** La necesito para ver si corresponde antigüedad.\n2. **SAC.** ¿Cuál fue la mejor remuneración mensual del semestre y cuántos días trabajó en el semestre? Sin esos dos datos no puedo darte un monto de SAC. Si no los tenés, puedo derivarte a lo que sugiere ARCA.\n3. **Hechos del mes.** ¿Hubo horas extra, feriados trabajados, ausencias o licencias? ¿Hay viáticos?\n\n¿Me pasás primero la fecha de ingreso?",
+      "trace": [
+        {
+          "ts": "2026-11-10T15:33:37.133",
+          "session": "0258748ebb80",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 1785.0,
+          "usage": {
+            "input_tokens": 5599,
+            "output_tokens": 132
+          },
+          "tool_calls": [
+            "use_skill"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T15:33:37.133",
+          "session": "0258748ebb80",
+          "event": "tool_call",
+          "tool": "use_skill",
+          "arg_keys": [
+            "procedure"
+          ],
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "ts": "2026-11-10T15:33:40.555",
+          "session": "0258748ebb80",
+          "event": "llm_call",
+          "provider": "anthropic",
+          "model": "claude-sonnet-5-5",
+          "latency_ms": 3422.3,
+          "usage": {
+            "input_tokens": 6153,
+            "output_tokens": 352
+          },
+          "tool_calls": [],
+          "error": null
+        }
+      ]
+    }
+  ]
+}

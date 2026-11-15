@@ -1,0 +1,77 @@
+# Configuración preliminar del TFI — ver docs/ENTREGA.md
+proyecto:
+  nombre: Asistente de Sueldos de Casas Particulares
+  resumen: >
+    Agente de IA que presupuesta y liquida el sueldo de personal de casas particulares,
+    verifica la normativa del mes en fuentes oficiales y guía la carga manual en ARCA.
+  curso: Certificación Profesional en AI Agent Developer (ITBA Educación Ejecutiva)
+  integrantes:
+    - Suellen Batista Dias
+  repositorio: https://github.com/suessue/casas-particulares-agent
+  visibilidad: privado
+  idioma: es-AR
+
+trayecto: >
+  Agente único con herramientas, skill reutilizable y HITL sobre una acción sensible;
+  búsqueda web real como integración externa. Sin RAG ni multiagente (ver docs/arquitectura.md).
+
+alcance:
+  must:
+    - 8 herramientas con lista blanca, validación Pydantic y manejo de errores
+    - Búsqueda normativa real por mes, con URL oficial HTTPS devuelta por la búsqueda
+    - Cálculo determinístico (Decimal); un dato desconocido nunca vale cero
+    - HITL: el agente propone; la persona aprueba, modifica o rechaza
+    - Skill, persistencia básica con consentimiento, rastro de actividad y logs sin datos personales
+    - Ejecución reproducible (README, .env.example, Docker, modo demo)
+  wont_now:
+    - Operar ARCA (clics, Clave Fiscal, generar el recibo)
+    - Liquidación final, indemnizaciones, embargos, juicios
+    - Pagos, VEP, alta y baja
+    - Feriados, ausencias, vacaciones y licencias automáticos
+    - RAG, multiagente, login, base de datos, multiusuario
+
+ejecucion:
+  instalar: "python -m venv .venv && .venv/bin/pip install -r requirements.txt"   # Windows: .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+  demo_sin_claves: "LLM_PROVIDER=demo streamlit run app.py"                         # PowerShell: $env:LLM_PROVIDER='demo'; streamlit run app.py
+  app: "streamlit run app.py"
+  docker: "docker compose up --build"
+  tests: "python -m pytest"
+  evals_offline: "python -m evals.run_evals --mode offline"
+  evals_live: "python -m evals.run_evals --mode live"   # usa la API y cuesta tokens
+
+artefactos:
+  readme: README.md
+  diagrama: docs/arquitectura.md
+  traza_end_to_end: docs/TRAZA.md
+  dataset: evals/dataset.jsonl
+  reporte_inicial: evals/README.md
+  resultados_evals: evals/resultados/
+  guion_demo: docs/demo.md
+  guia_presentacion: docs/GUIA_PRESENTACION.md
+  peer_review: docs/PEER_REVIEW.md
+  entrega: docs/ENTREGA.md
+  prd: docs/PRD.md
+
+quality_gates:
+  - { nombre: tests_offline, umbral: "100 % en verde", comando: "python -m pytest" }
+  - { nombre: evals_offline, umbral: "18/18", comando: "python -m evals.run_evals --mode offline" }
+  - { nombre: evals_live, umbral: ">= 90 % éxito de tarea y >= 85 % selección de herramientas", comando: "python -m evals.run_evals --mode live" }
+  - { nombre: ci, umbral: "suite offline en verde en cada push y PR", comando: ".github/workflows/tests.yml" }
+  - { nombre: sin_secretos, umbral: "ningún patrón de clave en el repo", comando: "git grep -nE 'sk-ant-|AIza'" }
+
+mayor_limitacion: >
+  La calidad del LLM real no está medida de forma concluyente: la evaluación live se hizo con un
+  solo proveedor, en una sola corrida. El software no confía en el modelo (valida fuentes, calcula
+  en Python), por eso una falla del modelo termina en «pendiente», no en un valor inventado.
+
+bloqueos:
+  - { id: B1, pendiente: "Fecha y plataforma de entrega sin definir", plan: "Confirmar con docentes" }
+  - { id: B2, pendiente: "Prueba real con Gemini sin hacer", plan: "pytest -m integration con clave" }
+  - { id: B3, pendiente: "Imagen Docker sin verificar", plan: "docker compose up --build en máquina limpia" }
+  - { id: B4, pendiente: "Evals live: una corrida", plan: "Repetir 3 corridas" }
+  - { id: B5, pendiente: "Peer review como auto-revisión con rúbrica (proyecto individual)", plan: "Cruzar con la rúbrica de la Clase 12; lectura externa opcional" }
+
+demo:
+  duracion_maxima_min: 5
+  guion: docs/demo.md
+  plan_b: "LLM_PROVIDER=demo (sin red ni claves) + modo formulario + capturas de respaldo"

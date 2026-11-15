@@ -1,0 +1,17 @@
+# Versión pública (reducida) del glosario. El glosario completo se mantiene en un repositorio privado.
+# Este archivo no contiene importes.
+
+- canonical_name: remuneracion_basica
+  display_name: Remuneración
+  aliases: [remuneración, remuneracion, sueldo, básico]
+  plain_explanation: >-
+    Es lo que se paga por el trabajo del mes antes de adicionales. No puede quedar por debajo
+    del mínimo oficial de la categoría para ese mes.
+  required_inputs: [modalidad, horas o salario mensual, categoría]
+  general_calculation: "Por hora: horas × valor hora. Mensual: salario pactado."
+  remunerative_classification_if_verified: remunerativo
+  show_in_arca_when: siempre
+  cautions: [Verificar el mínimo oficial del período.]
+  official_sources: []
+  last_verified_at: "2026-11-15"
+  ui_presence_verified: false

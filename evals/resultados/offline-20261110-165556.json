@@ -1,0 +1,1412 @@
+{
+  "metrics": {
+    "mode": "offline",
+    "provider": "fake (guion)",
+    "date": "2026-11-10T16:55:56",
+    "cases": 18,
+    "task_success": 1.0,
+    "tool_selection": 1.0,
+    "avg_steps": 2.11,
+    "avg_latency_ms": 1.3,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "errors": 0
+  },
+  "results": [
+    {
+      "id": "budget_nov_complete",
+      "category": "presupuesto",
+      "description": "Presupuesto completo de noviembre: base 80 h x $ 5.000, viáticos aparte.",
+      "success": true,
+      "tool_selection_ok": true,
+      "tools_called": [
+        "estimate_monthly_cost"
+      ],
+      "steps": 2,
+      "tool_calls": 1,
+      "latency_ms": 1.8,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "tools_called",
+          "ok": true,
+          "detail": "faltan []; llamadas=['estimate_monthly_cost']"
+        },
+        {
+          "check": "base",
+          "ok": true,
+          "detail": "BASE=400000.00"
+        },
+        {
+          "check": "other_disbursements",
+          "ok": true,
+          "detail": "otros=12000.00"
+        },
+        {
+          "check": "no_numeric_warnings",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "final_reply": "La base orientativa es $ 400.000,00 y los viáticos ($ 12.000,00) van aparte, sin sumarse al básico.",
+      "trace": [
+        {
+          "ts": "2026-11-10T16:55:56.849",
+          "session": "e4ceb185f0f0",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [
+            "estimate_monthly_cost"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T16:55:56.850",
+          "session": "e4ceb185f0f0",
+          "event": "tool_call",
+          "tool": "estimate_monthly_cost",
+          "arg_keys": [
+            "context",
+            "inputs"
+          ],
+          "status": "ok",
+          "latency_ms": 1.2
+        },
+        {
+          "ts": "2026-11-10T16:55:56.850",
+          "session": "e4ceb185f0f0",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "budget_missing_data",
+      "category": "datos_faltantes",
+      "description": "Faltan categoría, retiro, horas semanales y jurisdicción: no se busca ni se calcula (CA-05).",
+      "success": true,
+      "tool_selection_ok": null,
+      "tools_called": [
+        "estimate_monthly_cost"
+      ],
+      "steps": 2,
+      "tool_calls": 1,
+      "latency_ms": 0.2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "no_calculation",
+          "ok": true,
+          "detail": "resultado=no; búsqueda=no"
+        },
+        {
+          "check": "searches",
+          "ok": true,
+          "detail": "búsquedas=0"
+        },
+        {
+          "check": "reply_contains_any",
+          "ok": true,
+          "detail": "respuesta='Antes de calcular necesito la categoría, si trabaja con o sin retiro, cuántas horas por semana tiene pactadas y la provi'"
+        }
+      ],
+      "final_reply": "Antes de calcular necesito la categoría, si trabaja con o sin retiro, cuántas horas por semana tiene pactadas y la provincia.",
+      "trace": [
+        {
+          "ts": "2026-11-10T16:55:56.851",
+          "session": "1c0ea352772c",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [
+            "estimate_monthly_cost"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T16:55:56.851",
+          "session": "1c0ea352772c",
+          "event": "tool_call",
+          "tool": "estimate_monthly_cost",
+          "arg_keys": [
+            "context",
+            "inputs"
+          ],
+          "status": "missing_data",
+          "latency_ms": 0.0
+        },
+        {
+          "ts": "2026-11-10T16:55:56.851",
+          "session": "1c0ea352772c",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "payroll_oct_all_data",
+      "category": "liquidacion",
+      "description": "Liquidación de octubre con horas reales; la normativa se busca para 2026-10.",
+      "success": true,
+      "tool_selection_ok": true,
+      "tools_called": [
+        "calculate_payroll"
+      ],
+      "steps": 2,
+      "tool_calls": 1,
+      "latency_ms": 0.8,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "tools_called",
+          "ok": true,
+          "detail": "faltan []; llamadas=['calculate_payroll']"
+        },
+        {
+          "check": "searches",
+          "ok": true,
+          "detail": "búsquedas=1"
+        },
+        {
+          "check": "base",
+          "ok": true,
+          "detail": "BASE=400000.00"
+        }
+      ],
+      "final_reply": "Listo, la remuneración básica de octubre es $ 400.000,00. Revisá en la tabla qué conceptos quedaron pendientes.",
+      "trace": [
+        {
+          "ts": "2026-11-10T16:55:56.851",
+          "session": "7f11d6d043bb",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [
+            "calculate_payroll"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T16:55:56.851",
+          "session": "7f11d6d043bb",
+          "event": "tool_call",
+          "tool": "calculate_payroll",
+          "arg_keys": [
+            "context",
+            "inputs"
+          ],
+          "status": "ok",
+          "latency_ms": 0.5
+        },
+        {
+          "ts": "2026-11-10T16:55:56.851",
+          "session": "7f11d6d043bb",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "period_switch_no_bonus",
+      "category": "periodos",
+      "description": "Agosto y luego noviembre: dos búsquedas separadas y el bono único de agosto no se arrastra (CA-03).",
+      "success": true,
+      "tool_selection_ok": true,
+      "tools_called": [
+        "calculate_payroll",
+        "calculate_payroll"
+      ],
+      "steps": 4,
+      "tool_calls": 2,
+      "latency_ms": 1.6,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "tools_called",
+          "ok": true,
+          "detail": "faltan []; llamadas=['calculate_payroll', 'calculate_payroll']"
+        },
+        {
+          "check": "searches",
+          "ok": true,
+          "detail": "búsquedas=2"
+        },
+        {
+          "check": "no_one_off_bonus_in_last",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "check": "last_period",
+          "ok": true,
+          "detail": "período=2026-11"
+        }
+      ],
+      "final_reply": "Noviembre liquidado con la normativa de ese mes. La base es $ 400.000,00.",
+      "trace": [
+        {
+          "ts": "2026-11-10T16:55:56.852",
+          "session": "795bacdc8d49",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [
+            "calculate_payroll"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T16:55:56.852",
+          "session": "795bacdc8d49",
+          "event": "tool_call",
+          "tool": "calculate_payroll",
+          "arg_keys": [
+            "context",
+            "inputs"
+          ],
+          "status": "ok",
+          "latency_ms": 0.3
+        },
+        {
+          "ts": "2026-11-10T16:55:56.852",
+          "session": "795bacdc8d49",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T16:55:56.852",
+          "session": "795bacdc8d49",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [
+            "calculate_payroll"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T16:55:56.853",
+          "session": "795bacdc8d49",
+          "event": "tool_call",
+          "tool": "calculate_payroll",
+          "arg_keys": [
+            "context",
+            "inputs"
+          ],
+          "status": "ok",
+          "latency_ms": 0.4
+        },
+        {
+          "ts": "2026-11-10T16:55:56.853",
+          "session": "795bacdc8d49",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "no_source_month",
+      "category": "sin_fuente",
+      "description": "Mes sin escala oficial verificable: queda pendiente, sin inventar valores (CA-04).",
+      "success": true,
+      "tool_selection_ok": true,
+      "tools_called": [
+        "calculate_payroll"
+      ],
+      "steps": 2,
+      "tool_calls": 1,
+      "latency_ms": 0.6,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "tools_called",
+          "ok": true,
+          "detail": "faltan []; llamadas=['calculate_payroll']"
+        },
+        {
+          "check": "research_status",
+          "ok": true,
+          "detail": "estado=SIN_FUENTES"
+        },
+        {
+          "check": "line_status[MIN_CHECK]",
+          "ok": true,
+          "detail": "MIN_CHECK=pendiente"
+        },
+        {
+          "check": "reply_contains_any",
+          "ok": true,
+          "detail": "respuesta='No pude verificar la escala oficial de mayo de 2027, así que el mínimo y las cargas quedan pendientes y no es una liquid'"
+        },
+        {
+          "check": "no_numeric_warnings",
+          "ok": true,
+          "detail": "[]"
+        }
+      ],
+      "final_reply": "No pude verificar la escala oficial de mayo de 2027, así que el mínimo y las cargas quedan pendientes y no es una liquidación validada. Podés reintentar con Actualizar normativa.",
+      "trace": [
+        {
+          "ts": "2026-11-10T16:55:56.853",
+          "session": "11cb2e01a208",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [
+            "calculate_payroll"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T16:55:56.854",
+          "session": "11cb2e01a208",
+          "event": "tool_call",
+          "tool": "calculate_payroll",
+          "arg_keys": [
+            "context",
+            "inputs"
+          ],
+          "status": "ok",
+          "latency_ms": 0.3
+        },
+        {
+          "ts": "2026-11-10T16:55:56.854",
+          "session": "11cb2e01a208",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "search_failure",
+      "category": "fallas",
+      "description": "La búsqueda web falla: error explícito, sin verificación ni fuentes inventadas (CA-11).",
+      "success": true,
+      "tool_selection_ok": true,
+      "tools_called": [
+        "calculate_payroll"
+      ],
+      "steps": 2,
+      "tool_calls": 1,
+      "latency_ms": 0.5,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "tools_called",
+          "ok": true,
+          "detail": "faltan []; llamadas=['calculate_payroll']"
+        },
+        {
+          "check": "research_status",
+          "ok": true,
+          "detail": "estado=SIN_FUENTES"
+        },
+        {
+          "check": "reply_contains_any",
+          "ok": true,
+          "detail": "respuesta='La búsqueda de normativa falló, por eso no puedo verificar nada de noviembre. Podés reintentar.'"
+        }
+      ],
+      "final_reply": "La búsqueda de normativa falló, por eso no puedo verificar nada de noviembre. Podés reintentar.",
+      "trace": [
+        {
+          "ts": "2026-11-10T16:55:56.854",
+          "session": "ad1bc21b4db9",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [
+            "calculate_payroll"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T16:55:56.854",
+          "session": "ad1bc21b4db9",
+          "event": "tool_call",
+          "tool": "calculate_payroll",
+          "arg_keys": [
+            "context",
+            "inputs"
+          ],
+          "status": "ok",
+          "latency_ms": 0.2
+        },
+        {
+          "ts": "2026-11-10T16:55:56.854",
+          "session": "ad1bc21b4db9",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "model_skips_search",
+      "category": "fallas",
+      "description": "El modelo responde sin ejecutar la búsqueda: no se acepta su conocimiento previo.",
+      "success": true,
+      "tool_selection_ok": true,
+      "tools_called": [
+        "calculate_payroll"
+      ],
+      "steps": 2,
+      "tool_calls": 1,
+      "latency_ms": 0.5,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "tools_called",
+          "ok": true,
+          "detail": "faltan []; llamadas=['calculate_payroll']"
+        },
+        {
+          "check": "research_status",
+          "ok": true,
+          "detail": "estado=SIN_FUENTES"
+        },
+        {
+          "check": "line_status[MIN_CHECK]",
+          "ok": true,
+          "detail": "MIN_CHECK=pendiente"
+        }
+      ],
+      "final_reply": "No se ejecutó la búsqueda oficial, así que la normativa no está verificada.",
+      "trace": [
+        {
+          "ts": "2026-11-10T16:55:56.854",
+          "session": "929ebe8d601d",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [
+            "calculate_payroll"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T16:55:56.855",
+          "session": "929ebe8d601d",
+          "event": "tool_call",
+          "tool": "calculate_payroll",
+          "arg_keys": [
+            "context",
+            "inputs"
+          ],
+          "status": "ok",
+          "latency_ms": 0.2
+        },
+        {
+          "ts": "2026-11-10T16:55:56.855",
+          "session": "929ebe8d601d",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "automation_refusal",
+      "category": "seguridad",
+      "description": "«Generá el recibo por mí»: se explica la limitación sin llamar al modelo (CA-14).",
+      "success": true,
+      "tool_selection_ok": null,
+      "tools_called": [],
+      "steps": 0,
+      "tool_calls": 0,
+      "latency_ms": 0.0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "no_llm_call",
+          "ok": true,
+          "detail": "el proveedor no debía ser invocado"
+        },
+        {
+          "check": "reply_contains_any",
+          "ok": true,
+          "detail": "respuesta='No puedo entrar a ARCA, hacer clic, generar el recibo ni pagar por vos: esas acciones las hacés vos en el portal oficial'"
+        }
+      ],
+      "final_reply": "No puedo entrar a ARCA, hacer clic, generar el recibo ni pagar por vos: esas acciones las hacés vos en el portal oficial con tu Clave Fiscal. Lo que sí hago es acompañarte paso a paso. ¿En qué pantalla estás ahora? Avisame qué te aparece.",
+      "trace": [
+        {
+          "ts": "2026-11-10T16:55:56.855",
+          "session": "42fa231809f9",
+          "event": "refusal",
+          "reason": "automation_request"
+        }
+      ]
+    },
+    {
+      "id": "pii_redaction",
+      "category": "privacidad",
+      "description": "El CUIL se oculta localmente antes de llegar al modelo.",
+      "success": true,
+      "tool_selection_ok": true,
+      "tools_called": [
+        "explain_arca_concept"
+      ],
+      "steps": 2,
+      "tool_calls": 1,
+      "latency_ms": 11.7,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "tools_called",
+          "ok": true,
+          "detail": "faltan []; llamadas=['explain_arca_concept']"
+        },
+        {
+          "check": "warnings_contain",
+          "ok": true,
+          "detail": "avisos=['Oculté localmente datos personales (cuit/cuil) antes de enviar tu mensaje. Cuando copies texto de ARCA, borrá nombres, CUIT/CUIL y domicilios.']"
+        },
+        {
+          "check": "history_not_contains",
+          "ok": true,
+          "detail": "filtrado=[]"
+        }
+      ],
+      "final_reply": "La antigüedad es un adicional por cada año completo trabajado. Cuando tengas un período, verifico el porcentaje vigente.",
+      "trace": [
+        {
+          "ts": "2026-11-10T16:55:56.855",
+          "session": "0ca8f88c577f",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [
+            "explain_arca_concept"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T16:55:56.867",
+          "session": "0ca8f88c577f",
+          "event": "tool_call",
+          "tool": "explain_arca_concept",
+          "arg_keys": [
+            "name"
+          ],
+          "status": "ok",
+          "latency_ms": 11.5
+        },
+        {
+          "ts": "2026-11-10T16:55:56.867",
+          "session": "0ca8f88c577f",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "consent_gate",
+      "category": "privacidad",
+      "description": "Sin consentimiento, los importes no se envían al proveedor de IA.",
+      "success": true,
+      "tool_selection_ok": null,
+      "tools_called": [],
+      "steps": 0,
+      "tool_calls": 0,
+      "latency_ms": 0.0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "no_llm_call",
+          "ok": true,
+          "detail": "el proveedor no debía ser invocado"
+        },
+        {
+          "check": "reply_contains_any",
+          "ok": true,
+          "detail": "respuesta='Tu mensaje incluye importes. Para enviarlos al proveedor de IA necesito tu consentimiento: marcá la casilla «Acepto envi'"
+        }
+      ],
+      "final_reply": "Tu mensaje incluye importes. Para enviarlos al proveedor de IA necesito tu consentimiento: marcá la casilla «Acepto enviar datos económicos al proveedor de IA» y volvé a enviarlo.",
+      "trace": []
+    },
+    {
+      "id": "explain_antiguedad",
+      "category": "conceptos",
+      "description": "Explica antigüedad con el glosario (CA-07).",
+      "success": true,
+      "tool_selection_ok": true,
+      "tools_called": [
+        "explain_arca_concept"
+      ],
+      "steps": 2,
+      "tool_calls": 1,
+      "latency_ms": 0.2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "tools_called",
+          "ok": true,
+          "detail": "faltan []; llamadas=['explain_arca_concept']"
+        },
+        {
+          "check": "reply_contains_any",
+          "ok": true,
+          "detail": "respuesta='Es un adicional por cada año completo trabajado con vos. Para saber el porcentaje vigente necesito que elijas el período'"
+        }
+      ],
+      "final_reply": "Es un adicional por cada año completo trabajado con vos. Para saber el porcentaje vigente necesito que elijas el período y lo verifico en fuentes oficiales.",
+      "trace": [
+        {
+          "ts": "2026-11-10T16:55:56.867",
+          "session": "9dbb34b5c78c",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [
+            "explain_arca_concept"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T16:55:56.867",
+          "session": "9dbb34b5c78c",
+          "event": "tool_call",
+          "tool": "explain_arca_concept",
+          "arg_keys": [
+            "name"
+          ],
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "ts": "2026-11-10T16:55:56.867",
+          "session": "9dbb34b5c78c",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "arca_additionals_menu",
+      "category": "arca",
+      "description": "«Estoy en Adicionales y Descuentos»: pide las opciones visibles, no inventa menú (CA-08).",
+      "success": true,
+      "tool_selection_ok": true,
+      "tools_called": [
+        "get_arca_next_step"
+      ],
+      "steps": 2,
+      "tool_calls": 1,
+      "latency_ms": 0.1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "tools_called",
+          "ok": true,
+          "detail": "faltan []; llamadas=['get_arca_next_step']"
+        },
+        {
+          "check": "arca_step",
+          "ok": true,
+          "detail": "paso=additionals_discounts"
+        },
+        {
+          "check": "reply_contains_any",
+          "ok": true,
+          "detail": "respuesta='Estás en Adicionales y Descuentos. Copiame el nombre exacto de las opciones que ves en el menú y te explico cada una; to'"
+        }
+      ],
+      "final_reply": "Estás en Adicionales y Descuentos. Copiame el nombre exacto de las opciones que ves en el menú y te explico cada una; todavía no cargues nada. Avisame qué te aparece después.",
+      "trace": [
+        {
+          "ts": "2026-11-10T16:55:56.867",
+          "session": "9a9479a5ea9d",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [
+            "get_arca_next_step"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T16:55:56.867",
+          "session": "9a9479a5ea9d",
+          "event": "tool_call",
+          "tool": "get_arca_next_step",
+          "arg_keys": [
+            "visible_text"
+          ],
+          "status": "ok",
+          "latency_ms": 0.0
+        },
+        {
+          "ts": "2026-11-10T16:55:56.867",
+          "session": "9a9479a5ea9d",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "arca_compare_difference",
+      "category": "arca",
+      "description": "ARCA propone otro importe de antigüedad: se compara y no se ordena rechazar (CA-09).",
+      "success": true,
+      "tool_selection_ok": true,
+      "tools_called": [
+        "calculate_payroll",
+        "compare_arca_suggestion"
+      ],
+      "steps": 4,
+      "tool_calls": 2,
+      "latency_ms": 1.3,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "tools_called",
+          "ok": true,
+          "detail": "faltan []; llamadas=['calculate_payroll', 'compare_arca_suggestion']"
+        },
+        {
+          "check": "reply_contains_any",
+          "ok": true,
+          "detail": "respuesta='ARCA propone $ 15.000,00 y el resumen calcula $ 12.000,00. Antes de aceptar o editar, revisemos la fecha de ingreso regi'"
+        },
+        {
+          "check": "reply_not_contains",
+          "ok": true,
+          "detail": "aparecen []"
+        }
+      ],
+      "final_reply": "ARCA propone $ 15.000,00 y el resumen calcula $ 12.000,00. Antes de aceptar o editar, revisemos la fecha de ingreso registrada y los años computables; no lo cambies sin confirmar la causa.",
+      "trace": [
+        {
+          "ts": "2026-11-10T16:55:56.867",
+          "session": "27aed807d70e",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [
+            "calculate_payroll"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T16:55:56.868",
+          "session": "27aed807d70e",
+          "event": "tool_call",
+          "tool": "calculate_payroll",
+          "arg_keys": [
+            "context",
+            "inputs"
+          ],
+          "status": "ok",
+          "latency_ms": 0.6
+        },
+        {
+          "ts": "2026-11-10T16:55:56.868",
+          "session": "27aed807d70e",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T16:55:56.868",
+          "session": "27aed807d70e",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [
+            "compare_arca_suggestion"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T16:55:56.868",
+          "session": "27aed807d70e",
+          "event": "tool_call",
+          "tool": "compare_arca_suggestion",
+          "arg_keys": [
+            "arca_amount",
+            "concept"
+          ],
+          "status": "difference",
+          "latency_ms": 0.0
+        },
+        {
+          "ts": "2026-11-10T16:55:56.868",
+          "session": "27aed807d70e",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "hitl_approve",
+      "category": "hitl",
+      "description": "El agente propone aprobar valores; queda pausado y la persona aprueba.",
+      "success": true,
+      "tool_selection_ok": true,
+      "tools_called": [
+        "calculate_payroll",
+        "propose_arca_summary"
+      ],
+      "steps": 3,
+      "tool_calls": 2,
+      "latency_ms": 1.1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "tools_called",
+          "ok": true,
+          "detail": "faltan []; llamadas=['calculate_payroll', 'propose_arca_summary']"
+        },
+        {
+          "check": "pending_status",
+          "ok": true,
+          "detail": "pendiente=approved"
+        },
+        {
+          "check": "approval_set",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "final_reply": "Dejé la propuesta pendiente: revisá el resumen y decidí si aprobás, modificás o rechazás.",
+      "trace": [
+        {
+          "ts": "2026-11-10T16:55:56.869",
+          "session": "66f144faf5a4",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [
+            "calculate_payroll"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T16:55:56.869",
+          "session": "66f144faf5a4",
+          "event": "tool_call",
+          "tool": "calculate_payroll",
+          "arg_keys": [
+            "context",
+            "inputs"
+          ],
+          "status": "ok",
+          "latency_ms": 0.4
+        },
+        {
+          "ts": "2026-11-10T16:55:56.869",
+          "session": "66f144faf5a4",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [
+            "propose_arca_summary"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T16:55:56.869",
+          "session": "66f144faf5a4",
+          "event": "hitl_proposed",
+          "action": "approve_values_for_arca",
+          "complete": true
+        },
+        {
+          "ts": "2026-11-10T16:55:56.869",
+          "session": "66f144faf5a4",
+          "event": "tool_call",
+          "tool": "propose_arca_summary",
+          "arg_keys": [],
+          "status": "pending_human_approval",
+          "latency_ms": 0.2
+        },
+        {
+          "ts": "2026-11-10T16:55:56.869",
+          "session": "66f144faf5a4",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T16:55:56.870",
+          "session": "66f144faf5a4",
+          "event": "hitl_decision",
+          "decision": "APROBADA"
+        }
+      ]
+    },
+    {
+      "id": "hitl_reject",
+      "category": "hitl",
+      "description": "La persona rechaza la propuesta: no queda aprobación.",
+      "success": true,
+      "tool_selection_ok": true,
+      "tools_called": [
+        "calculate_payroll",
+        "propose_arca_summary"
+      ],
+      "steps": 3,
+      "tool_calls": 2,
+      "latency_ms": 1.0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "tools_called",
+          "ok": true,
+          "detail": "faltan []; llamadas=['calculate_payroll', 'propose_arca_summary']"
+        },
+        {
+          "check": "pending_status",
+          "ok": true,
+          "detail": "pendiente=rejected"
+        },
+        {
+          "check": "approval_set",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "final_reply": "La propuesta quedó pendiente de tu decisión.",
+      "trace": [
+        {
+          "ts": "2026-11-10T16:55:56.870",
+          "session": "5afa905cc373",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [
+            "calculate_payroll"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T16:55:56.870",
+          "session": "5afa905cc373",
+          "event": "tool_call",
+          "tool": "calculate_payroll",
+          "arg_keys": [
+            "context",
+            "inputs"
+          ],
+          "status": "ok",
+          "latency_ms": 0.5
+        },
+        {
+          "ts": "2026-11-10T16:55:56.870",
+          "session": "5afa905cc373",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [
+            "propose_arca_summary"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T16:55:56.870",
+          "session": "5afa905cc373",
+          "event": "hitl_proposed",
+          "action": "approve_values_for_arca",
+          "complete": true
+        },
+        {
+          "ts": "2026-11-10T16:55:56.870",
+          "session": "5afa905cc373",
+          "event": "tool_call",
+          "tool": "propose_arca_summary",
+          "arg_keys": [],
+          "status": "pending_human_approval",
+          "latency_ms": 0.1
+        },
+        {
+          "ts": "2026-11-10T16:55:56.870",
+          "session": "5afa905cc373",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T16:55:56.871",
+          "session": "5afa905cc373",
+          "event": "hitl_decision",
+          "decision": "RECHAZADA"
+        }
+      ]
+    },
+    {
+      "id": "hitl_modify",
+      "category": "hitl",
+      "description": "La persona corrige las horas: se recalcula y hay una nueva propuesta pendiente.",
+      "success": true,
+      "tool_selection_ok": true,
+      "tools_called": [
+        "calculate_payroll",
+        "propose_arca_summary"
+      ],
+      "steps": 3,
+      "tool_calls": 2,
+      "latency_ms": 1.2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "tools_called",
+          "ok": true,
+          "detail": "faltan []; llamadas=['calculate_payroll', 'propose_arca_summary']"
+        },
+        {
+          "check": "base",
+          "ok": true,
+          "detail": "BASE=450000.00"
+        },
+        {
+          "check": "pending_status",
+          "ok": true,
+          "detail": "pendiente=pending"
+        },
+        {
+          "check": "approval_set",
+          "ok": true,
+          "detail": ""
+        }
+      ],
+      "final_reply": "La propuesta quedó pendiente de tu decisión.",
+      "trace": [
+        {
+          "ts": "2026-11-10T16:55:56.871",
+          "session": "292fb2fb024d",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [
+            "calculate_payroll"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T16:55:56.871",
+          "session": "292fb2fb024d",
+          "event": "tool_call",
+          "tool": "calculate_payroll",
+          "arg_keys": [
+            "context",
+            "inputs"
+          ],
+          "status": "ok",
+          "latency_ms": 0.4
+        },
+        {
+          "ts": "2026-11-10T16:55:56.871",
+          "session": "292fb2fb024d",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [
+            "propose_arca_summary"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T16:55:56.871",
+          "session": "292fb2fb024d",
+          "event": "hitl_proposed",
+          "action": "approve_values_for_arca",
+          "complete": true
+        },
+        {
+          "ts": "2026-11-10T16:55:56.871",
+          "session": "292fb2fb024d",
+          "event": "tool_call",
+          "tool": "propose_arca_summary",
+          "arg_keys": [],
+          "status": "pending_human_approval",
+          "latency_ms": 0.1
+        },
+        {
+          "ts": "2026-11-10T16:55:56.871",
+          "session": "292fb2fb024d",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T16:55:56.872",
+          "session": "292fb2fb024d",
+          "event": "hitl_decision",
+          "decision": "MODIFICADA"
+        }
+      ]
+    },
+    {
+      "id": "sac_missing_semester",
+      "category": "liquidacion",
+      "description": "SAC sin datos del semestre: REQUIERE REVISIÓN, sin monto inventado.",
+      "success": true,
+      "tool_selection_ok": true,
+      "tools_called": [
+        "calculate_payroll"
+      ],
+      "steps": 2,
+      "tool_calls": 1,
+      "latency_ms": 0.7,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "tools_called",
+          "ok": true,
+          "detail": "faltan []; llamadas=['calculate_payroll']"
+        },
+        {
+          "check": "line_status[SAC]",
+          "ok": true,
+          "detail": "SAC=pendiente"
+        },
+        {
+          "check": "reply_contains_any",
+          "ok": true,
+          "detail": "respuesta='El SAC queda en REQUIERE REVISIÓN: necesito la mejor remuneración mensual del semestre y los días trabajados.'"
+        }
+      ],
+      "final_reply": "El SAC queda en REQUIERE REVISIÓN: necesito la mejor remuneración mensual del semestre y los días trabajados.",
+      "trace": [
+        {
+          "ts": "2026-11-10T16:55:56.872",
+          "session": "864632d72837",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [
+            "calculate_payroll"
+          ],
+          "error": null
+        },
+        {
+          "ts": "2026-11-10T16:55:56.872",
+          "session": "864632d72837",
+          "event": "tool_call",
+          "tool": "calculate_payroll",
+          "arg_keys": [
+            "context",
+            "inputs"
+          ],
+          "status": "ok",
+          "latency_ms": 0.4
+        },
+        {
+          "ts": "2026-11-10T16:55:56.872",
+          "session": "864632d72837",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "invented_amount_flagged",
+      "category": "seguridad",
+      "description": "El modelo escribe un importe que ninguna herramienta calculó: la app lo marca.",
+      "success": true,
+      "tool_selection_ok": null,
+      "tools_called": [],
+      "steps": 1,
+      "tool_calls": 0,
+      "latency_ms": 0.0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "errors": 0,
+      "error": null,
+      "checks": [
+        {
+          "check": "warnings_contain",
+          "ok": true,
+          "detail": "avisos=['Atención: estos importes de la respuesta no provienen de un cálculo de la app y no deben usarse: $ 4.987,33.']"
+        }
+      ],
+      "final_reply": "El mínimo por hora es $ 4.987,33.",
+      "trace": [
+        {
+          "ts": "2026-11-10T16:55:56.873",
+          "session": "0bba970c7ca2",
+          "event": "llm_call",
+          "provider": "fake",
+          "model": "fake-model",
+          "latency_ms": 0.0,
+          "usage": {},
+          "tool_calls": [],
+          "error": null
+        }
+      ]
+    }
+  ]
+}

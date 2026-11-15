@@ -1,0 +1,22 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8501:8501"   # solo esta máquina: la app no tiene login y usa tu clave de API
+    env_file:
+      - path: .env
+        required: false   # las variables también pueden venir del entorno
+    environment:
+      CASAS_DATA_DIR: /app/.data
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    logging:            # los logs (docker compose logs) rotan solos: no llenan el disco
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    volumes:
+      - casas_data:/app/.data   # caché normativo, trazas y checkpoint opcional
+    restart: unless-stopped
+
+volumes:
+  casas_data:

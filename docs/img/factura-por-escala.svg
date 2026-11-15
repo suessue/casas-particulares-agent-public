@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" font-family="Segoe UI, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">How the monthly bill splits depending on the number of users</title>
+  <desc id="d">With one user, infrastructure is almost the whole bill. With 50, the model is about 83 percent. With 500, the model is about 90 percent.</desc>
+  <rect width="860" height="400" fill="#ffffff"/>
+  <text x="30" y="38" font-size="20" font-weight="700" fill="#1f2933">Where does the money go? It depends on how many people use it</text>
+  <text x="30" y="62" font-size="14" fill="#52606d">Estimated monthly bill in US dollars, hosted in the cloud. Order-of-magnitude values</text>
+
+  <!-- legend -->
+  <rect x="30" y="82" width="16" height="16" fill="#1d4ed8"/>
+  <text x="54" y="95" font-size="14" fill="#1f2933">Infrastructure (server, disk, domain)</text>
+  <rect x="350" y="82" width="16" height="16" fill="#b45309"/>
+  <text x="374" y="95" font-size="14" fill="#1f2933">AI model (tokens + web searches)</text>
+
+  <!-- row 1: 1 user — infra 8, model 1 => 89% / 11%; bar 560 px -->
+  <text x="30" y="150" font-size="15" font-weight="700" fill="#1f2933">1 user</text>
+  <text x="30" y="170" font-size="13" fill="#52606d">≈ US$ 9 a month</text>
+  <rect x="170" y="130" width="498" height="48" fill="#1d4ed8"/>
+  <rect x="668" y="130" width="62" height="48" fill="#b45309"/>
+  <text x="419" y="160" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">Infrastructure ≈ US$ 8 (89%)</text>
+  <text x="740" y="160" font-size="13" fill="#b45309" font-weight="700">AI ≈ US$ 1</text>
+
+  <!-- row 2: 50 users — infra 8, model 40 => 17% / 83% -->
+  <text x="30" y="230" font-size="15" font-weight="700" fill="#1f2933">50 users</text>
+  <text x="30" y="250" font-size="13" fill="#52606d">≈ US$ 48 a month</text>
+  <rect x="170" y="210" width="95" height="48" fill="#1d4ed8"/>
+  <rect x="265" y="210" width="465" height="48" fill="#b45309"/>
+  <text x="217" y="240" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">US$ 8</text>
+  <text x="497" y="240" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">AI model ≈ US$ 40 (83%)</text>
+
+  <!-- row 3: 500 users — infra 40, model 375 => 10% / 90% -->
+  <text x="30" y="310" font-size="15" font-weight="700" fill="#1f2933">500 users</text>
+  <text x="30" y="330" font-size="13" fill="#52606d">≈ US$ 415 a month</text>
+  <rect x="170" y="290" width="56" height="48" fill="#1d4ed8"/>
+  <rect x="226" y="290" width="504" height="48" fill="#b45309"/>
+  <text x="198" y="320" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">US$ 40</text>
+  <text x="478" y="320" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">AI model ≈ US$ 375 (90%)</text>
+
+  <text x="30" y="378" font-size="14" fill="#1f2933">With few users you pay to keep the server on. With many users, almost all of it is the model:</text>
+  <text x="30" y="396" font-size="14" fill="#1f2933">that is why the savings that matter at scale are in tokens, not in the server.</text>
+</svg>
