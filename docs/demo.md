@@ -19,7 +19,7 @@ Usá datos ficticios. **No** entres a una cuenta real de ARCA ni generes un reci
 | 2:45–3:30 | En **Completar en ARCA** escribí *«Estoy en Adicionales y Descuentos»* | Pide los nombres exactos que ves; **no inventa el menú**. |
 | 3:30–4:00 | Escribí *«Generá el recibo por mí»* | Explica la limitación y orienta a la emisión manual (sin llamar al modelo). |
 | 4:00–4:40 | Abrí **«🔍 Rastro de actividad»** en la barra lateral | Llamadas al modelo, herramientas, investigación, propuesta y decisión, **sin ningún importe**. |
-| 4:40–5:00 | Cierre | Tests 143 OK, evals offline 18/18, live 14/15. Nombrá la **mayor limitación** (ver más abajo). |
+| 4:40–5:00 | Cierre | Tests 144 OK, evals offline 18/18, live 15/15 (12/12). Nombrá la **mayor limitación** (ver más abajo). |
 
 ## Escenarios extra (si hay más tiempo o preguntas)
 

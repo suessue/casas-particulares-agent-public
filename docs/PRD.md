@@ -51,7 +51,7 @@ Se mantienen sin cambios: búsqueda web real obligatoria por período, validaci�
 | Conversación | Tope de mensajes y de rondas de herramientas por turno; un turno que falla se deshace | 9 |
 | Rastro de actividad | Más eventos (investigación, fallas), visor y descarga en la barra lateral, borrado automático | 11, 13 |
 | Log de la aplicación | Nuevo: diagnóstico en stderr con nivel `LOG_LEVEL`, depurado de datos personales e importes | 11, 12 |
-| Evaluación | Corrida `live` con Anthropic (14/15) e integración continua en GitHub Actions | 16, 17 |
+| Evaluación | Corridas `live` con Anthropic (14/15 el 10/11; 15/15 el 12/12) e integración continua en GitHub Actions | 16, 17 |
 
 ## 3. Usuario
 
@@ -263,7 +263,7 @@ Una página de Streamlit:
 
 ## 16. Evaluación
 
-- **Tests offline** (`pytest`, 143 pruebas): calculadora, reglas por período, evidencia, proveedores simulados, agente, HITL, skill, persistencia, trazas, logs, privacidad, interfaz (`AppTest`) y las evals. Corren en GitHub Actions en cada push y pull request.
+- **Tests offline** (`pytest`, 144 pruebas): calculadora, reglas por período, evidencia, proveedores simulados, agente, HITL, skill, persistencia, trazas, logs, privacidad, interfaz (`AppTest`) y las evals. Corren en GitHub Actions en cada push y pull request.
 - **Evals** (`evals/dataset.jsonl`, 18 casos): presupuesto, liquidación, datos faltantes, mes sin fuente, fallas de búsqueda, privacidad, ARCA, HITL y seguridad. `--mode offline` evalúa backend y barreras con un modelo guionado (**no** mide la selección de herramientas de un LLM real); `--mode live` usa el LLM y la búsqueda reales.
 - **Métricas por caso:** task success, tool selection, pasos, latencia, tokens y errores. Resultados en `evals/resultados/`.
 - **Integración real** (`pytest -m integration`) con datos ficticios.

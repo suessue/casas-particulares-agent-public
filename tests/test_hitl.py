@@ -124,3 +124,20 @@ def test_reject_reason_is_redacted_before_reaching_history():
     a.execute_tool("propose_arca_summary", {})
     hitl.reject(s, "el CUIL 27-12345678-9 está mal")
     assert "12345678" not in s.history[-1]["content"]
+
+
+def test_firma_no_distingue_decimales_equivalentes():
+    """Regresión: el chat propone con 5000 y la ficha normaliza a 5000.0; la propuesta no debe invalidarse."""
+    from decimal import Decimal
+
+    from src.approval import approval_signature
+    from src.schemas import CaseContext, Inputs
+
+    ctx = CaseContext(period="2026-11", task_category="Personal para tareas generales", with_retirement=True,
+                      payment_mode="hourly", weekly_hours=Decimal("20"), jurisdiction="Ciudad Autónoma de Buenos Aires")
+    ctx2 = ctx.model_copy(update={"weekly_hours": Decimal("20.0")})
+    a = Inputs(hourly_rate=Decimal("5000"), actual_monthly_hours=Decimal("80"))
+    b = Inputs(hourly_rate=Decimal("5000.0"), actual_monthly_hours=Decimal("80.0"))
+    assert approval_signature(ctx, a, []) == approval_signature(ctx2, b, [])
+    c = Inputs(hourly_rate=Decimal("5001"), actual_monthly_hours=Decimal("80"))
+    assert approval_signature(ctx, a, []) != approval_signature(ctx, c, [])

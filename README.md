@@ -1,7 +1,5 @@
 # 1. Asistente de Sueldos de Casas Particulares
 
-> **Nota:** esta es la versión pública del proyecto. Parte del código (la skill de liquidación con sus procedimientos, el glosario de conceptos de ARCA, la guía de onboarding y el análisis de costos) se mantiene en un repositorio privado. En este repo se incluyen versiones mínimas de reemplazo para que la aplicación funcione.
-
 Agente de IA que ayuda a presupuestar y liquidar el sueldo de personal de casas particulares en Argentina, verifica la normativa **del mes elegido** en fuentes oficiales y acompaña a la persona mientras carga el recibo, de forma manual, en ARCA.
 
 Trabajo Final Integrador — Certificación Profesional en AI Agent Developer (ITBA Educación Ejecutiva).
@@ -46,6 +44,10 @@ Diagrama completo y tabla de componentes en [docs/arquitectura.md](docs/arquitec
 
 Especificación completa del producto: [docs/PRD.md](docs/PRD.md) (v3.1).
 
+¿Primera vez en el repositorio? Empezá por la [guía de onboarding](docs/ONBOARDING.md), que explica cada decisión de arquitectura. Para saber cuánto costaría mantenerlo publicado, ver [docs/COSTS.md](docs/COSTS.md). 
+
+Documento de entrega en PDF: [docs/entrega/TFI-Asistente-Sueldos-Casas-Particulares.pdf](docs/entrega/TFI-Asistente-Sueldos-Casas-Particulares.pdf). Video de la demo (modo demo, voz sintética es-AR): [docs/entrega/demo-agente.mp4](docs/entrega/demo-agente.mp4).
+
 Para la revisión del TFI: [paquete de entrega](docs/ENTREGA.md) (alcance, Must / Won't now, matriz requisito-evidencia, quality gates, bloqueos, trayecto), [`tfi.yaml`](tfi.yaml), [traza end-to-end](docs/TRAZA.md), [peer review](docs/PEER_REVIEW.md), [guion de demo con plan B](docs/demo.md) y [guía de presentación](docs/GUIA_PRESENTACION.md).
 
 ```mermaid
@@ -87,8 +89,8 @@ flowchart LR
 **Opción A — Docker (recomendada)**
 
 ```bash
-git clone <URL-del-repositorio>
-cd casas-particulares-agent
+git clone https://github.com/suessue/casas-particulares-agent-public.git
+cd casas-particulares-agent-public
 cp .env.example .env        # completar claves
 docker compose up --build
 ```
@@ -169,7 +171,7 @@ Guion completo con los seis escenarios en [docs/demo.md](docs/demo.md).
 
 ## 12. Evaluación
 
-**Pruebas** (`pytest`): 143 pruebas offline sobre calculadora, reglas por período, validación de evidencia, proveedores (respuestas simuladas), agente, HITL, skill, persistencia, trazas, logs (depuración de mensajes, retención de rastros), privacidad, interfaz (Streamlit AppTest) y las evals. Además hay 2 pruebas de integración, excluidas por defecto. La suite offline corre en GitHub Actions en cada push y pull request (`.github/workflows/tests.yml`, Python 3.13).
+**Pruebas** (`pytest`): 144 pruebas offline sobre calculadora, reglas por período, validación de evidencia, proveedores (respuestas simuladas), agente, HITL, skill, persistencia, trazas, logs (depuración de mensajes, retención de rastros), privacidad, interfaz (Streamlit AppTest) y las evals. Además hay 2 pruebas de integración, excluidas por defecto. La suite offline corre en GitHub Actions en cada push y pull request (`.github/workflows/tests.yml`, Python 3.13).
 
 ```bash
 .\.venv\Scripts\python.exe -m pytest                       # offline
@@ -188,7 +190,7 @@ Métricas por caso: éxito de la tarea, selección de herramientas, pasos (llama
 | Modo | Qué evalúa | Resultado |
 |---|---|---|
 | `offline` | Backend y barreras de seguridad con un modelo **guionado** y búsqueda simulada. **No** mide la selección de herramientas de un LLM real | **18/18 casos OK** — ver [evals/resultados/ultimo-offline.md](evals/resultados/ultimo-offline.md) |
-| `live` | Selección de herramientas y comportamiento con el LLM y la búsqueda reales | **14/15 casos OK** con `anthropic:claude-sonnet-5-5` (2026-11-10; task success 93 %, tool selection 92 %) — ver [evals/resultados/ultimo-live.md](evals/resultados/ultimo-live.md). El caso que falló (`budget_missing_data`) exigía una llamada a `estimate_monthly_cost`; el modelo pidió los datos faltantes directamente, que también cumple CA-05. Después de esa corrida el caso se cambió para exigir solo que no se busque ni se calcule; la corrida live no se repitió con el criterio nuevo. Una corrida anterior del mismo día dio 7/15 porque el modelo pedía datos opcionales antes de calcular; se corrigió la instrucción. Es una sola corrida: el resultado puede variar. OpenAI y Gemini no se midieron. |
+| `live` | Selección de herramientas y comportamiento con el LLM y la búsqueda reales | **15/15 casos OK** con `anthropic:claude-sonnet-5-5` el 2026-12-12 (task success 100 %, tool selection 100 %), con el dataset y los criterios actuales; la corrida del 2026-11-10 había dado 14/15 (93 % / 92 %) — ver [evals/resultados/ultimo-live.md](evals/resultados/ultimo-live.md). El caso que falló (`budget_missing_data`) exigía una llamada a `estimate_monthly_cost`; el modelo pidió los datos faltantes directamente, que también cumple CA-05. Después de esa corrida el caso se cambió para exigir solo que no se busque ni se calcule; la corrida del 12/12 ya usa el criterio nuevo. Se intentaron dos corridas más ese día, pero se agotó el saldo de la API y no cuentan (errores de crédito, no del modelo). Una corrida anterior del mismo día dio 7/15 porque el modelo pedía datos opcionales antes de calcular; se corrigió la instrucción. Son dos corridas válidas con un solo proveedor: el resultado puede variar. OpenAI y Gemini no se midieron. |
 
 **Quality gates** (umbrales y estado en [docs/ENTREGA.md](docs/ENTREGA.md) §7): tests offline 100 % en verde, evals offline 18/18, evals live ≥ 90 % de éxito y ≥ 85 % de selección de herramientas, CI en verde y cero secretos en el repositorio.
 
@@ -236,7 +238,7 @@ src/llm/                  Adaptadores OpenAI / Anthropic / Gemini / fake / demo
 data/arca_concepts.yaml   Glosario de conceptos
 evals/                    Dataset, runner, resultados y reporte inicial (README.md)
 tests/                    Pruebas
-docs/                     PRD, arquitectura, fuentes, demo y entrega (ENTREGA, TRAZA, PEER_REVIEW, GUIA_PRESENTACION)
+docs/                     PRD, arquitectura, onboarding, costos, fuentes, demo y entrega (ENTREGA, TRAZA, PEER_REVIEW, GUIA_PRESENTACION)
 tfi.yaml                  Configuración preliminar del TFI
 .github/workflows/        CI: suite offline
 Dockerfile, docker-compose.yml   Imagen y servicio local (logs con rotación)

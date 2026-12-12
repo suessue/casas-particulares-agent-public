@@ -3,7 +3,7 @@
   <desc id="d">With one user, infrastructure is almost the whole bill. With 50, the model is about 83 percent. With 500, the model is about 90 percent.</desc>
   <rect width="860" height="400" fill="#ffffff"/>
   <text x="30" y="38" font-size="20" font-weight="700" fill="#1f2933">Where does the money go? It depends on how many people use it</text>
-  <text x="30" y="62" font-size="14" fill="#52606d">Estimated monthly bill in US dollars, hosted in the cloud. Order-of-magnitude values</text>
+  <text x="30" y="62" font-size="14" fill="#52606d">Estimated monthly bill in US dollars, hosted in the cloud. Order-of-magnitude values: see the assumptions in COSTS.md</text>
 
   <!-- legend -->
   <rect x="30" y="82" width="16" height="16" fill="#1d4ed8"/>

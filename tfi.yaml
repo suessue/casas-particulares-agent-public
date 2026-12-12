@@ -8,7 +8,7 @@ proyecto:
   integrantes:
     - Suellen Batista Dias
   repositorio: https://github.com/suessue/casas-particulares-agent
-  visibilidad: privado
+  visibilidad: publico
   idioma: es-AR
 
 trayecto: >

@@ -1,17 +1,179 @@
-# Versión pública (reducida) del glosario. El glosario completo se mantiene en un repositorio privado.
-# Este archivo no contiene importes.
+# Glosario estático de conceptos — NO es una copia del desplegable de ARCA.
+# ui_presence_verified: true solo para campos que la guía/normativa oficial menciona
+# expresamente (RG ARCA 5912/2026 art. 14, según PRD §6.2). Reverificar periódicamente.
+# Este archivo no contiene importes: los valores salen siempre de la búsqueda por período.
 
 - canonical_name: remuneracion_basica
   display_name: Remuneración
-  aliases: [remuneración, remuneracion, sueldo, básico]
+  aliases: [remuneración, remuneracion, sueldo, salario básico, básico, remuneración básica]
   plain_explanation: >-
-    Es lo que se paga por el trabajo del mes antes de adicionales. No puede quedar por debajo
-    del mínimo oficial de la categoría para ese mes.
-  required_inputs: [modalidad, horas o salario mensual, categoría]
-  general_calculation: "Por hora: horas × valor hora. Mensual: salario pactado."
+    Es lo que le pagás por el trabajo del mes antes de adicionales: horas trabajadas por el
+    valor hora pactado, o el sueldo mensual pactado. Nunca puede quedar por debajo del mínimo
+    oficial de la categoría para ese mes.
+  required_inputs: [modalidad, horas trabajadas o salario mensual, valor pactado, categoría, con/sin retiro]
+  general_calculation: "Por hora: horas × valor hora. Mensual: salario pactado (con control del mínimo mensual)."
   remunerative_classification_if_verified: remunerativo
-  show_in_arca_when: siempre
-  cautions: [Verificar el mínimo oficial del período.]
-  official_sources: []
-  last_verified_at: "2026-11-15"
+  show_in_arca_when: Siempre, al completar los datos del recibo.
+  cautions:
+    - Comparar con el mínimo horario si cobra por hora y con el mínimo mensual si cobra por mes.
+    - Un aumento del mínimo no se traslada solo al salario pactado si ya estaba por encima.
+  official_sources:
+    - https://www.arca.gob.ar/casasparticulares/categorias-y-remuneraciones/requisitos.asp
+  last_verified_at: "2026-11-09"
+  ui_presence_verified: true
+
+- canonical_name: cantidad_horas
+  display_name: Cantidad de horas trabajadas
+  aliases: [horas, horas trabajadas, cantidad de horas]
+  plain_explanation: >-
+    Las horas ordinarias que efectivamente trabajó en el mes de la prestación. No son las horas
+    semanales pactadas ni incluyen horas extra.
+  required_inputs: [horas reales del mes]
+  general_calculation: Suma de horas ordinarias del mes.
+  remunerative_classification_if_verified: no_aplica
+  show_in_arca_when: Al completar período, modalidad, remuneración y horas.
+  cautions:
+    - Las horas semanales pactadas determinan el tramo de aportes; no confundirlas con las del mes.
+  official_sources:
+    - https://serviciosweb.arca.gob.ar/genericos/guiasPasoPaso/VerGuia.aspx?id=255
+  last_verified_at: "2026-11-09"
+  ui_presence_verified: true
+
+- canonical_name: modalidad
+  display_name: Modalidad de liquidación
+  aliases: [modalidad, modalidad de liquidación, por hora, mensual, mensualizado]
+  plain_explanation: >-
+    Indica si la remuneración se calcula por hora o por mes. Cambia qué mínimo se usa y cómo se
+    calculan algunos adicionales.
+  required_inputs: [forma de pago pactada]
+  general_calculation: No implica cálculo; define la base.
+  remunerative_classification_if_verified: no_aplica
+  show_in_arca_when: Al completar los datos del recibo.
+  cautions:
+    - Si la relación no encaja claramente en por hora o mensual, consultá antes de elegir.
+  official_sources:
+    - https://serviciosweb.arca.gob.ar/genericos/guiasPasoPaso/VerGuia.aspx?id=255
+  last_verified_at: "2026-11-09"
+  ui_presence_verified: true
+
+- canonical_name: antiguedad
+  display_name: Antigüedad
+  aliases: [antigüedad, antiguedad, adicional por antigüedad, años de servicio]
+  plain_explanation: >-
+    Es un adicional que se suma por cada año completo trabajado con vos. Por ejemplo, si la norma
+    del período fija un porcentaje por año y la persona cumple 3 años, se aplica 3 veces ese
+    porcentaje sobre la base que indique la norma.
+  required_inputs: [fecha de ingreso, porcentaje vigente del período, base de cálculo, años computables]
+  general_calculation: Porcentaje por año vigente × años computables × base que defina la norma.
+  remunerative_classification_if_verified: remunerativo
+  show_in_arca_when: ARCA puede sugerirlo en el Recibo Asistido según la fecha de ingreso registrada.
+  cautions:
+    - No todo vínculo anterior se computa de la misma forma; verificá años computables.
+    - Si ARCA sugiere otro importe, revisá la fecha de ingreso que tiene registrada.
+  official_sources:
+    - https://www.arca.gob.ar/casasparticulares/categorias-y-remuneraciones/antiguedad.asp
+  last_verified_at: "2026-11-09"
   ui_presence_verified: false
+
+- canonical_name: zona_desfavorable
+  display_name: Zona desfavorable
+  aliases: [zona desfavorable, zona, adicional por zona]
+  plain_explanation: >-
+    Adicional porcentual que corresponde solo en determinadas jurisdicciones que fija la norma.
+    Si el trabajo se presta fuera de esas zonas, no corresponde.
+  required_inputs: [jurisdicción de prestación, porcentaje vigente, base]
+  general_calculation: Porcentaje vigente × base definida por la norma.
+  remunerative_classification_if_verified: remunerativo
+  show_in_arca_when: ARCA puede sugerirlo según el domicilio de prestación registrado.
+  cautions:
+    - No aplica a todas las provincias.
+    - Verificá cómo interactúa con la antigüedad (base de cálculo).
+  official_sources:
+    - https://www.arca.gob.ar/casasparticulares/categorias-y-remuneraciones/requisitos.asp
+  last_verified_at: "2026-11-09"
+  ui_presence_verified: false
+
+- canonical_name: sac
+  display_name: SAC / aguinaldo
+  aliases: [sac, aguinaldo, sueldo anual complementario, medio aguinaldo]
+  plain_explanation: >-
+    Es el medio sueldo extra que se paga por semestre (junio y diciembre). Se calcula sobre la
+    mejor remuneración mensual del semestre y en proporción al tiempo trabajado.
+  required_inputs: [mejor remuneración mensual del semestre, días trabajados en el semestre]
+  general_calculation: 50 % de la mejor remuneración del semestre × proporción del tiempo trabajado.
+  remunerative_classification_if_verified: remunerativo
+  show_in_arca_when: ARCA puede sugerirlo en los meses que corresponde.
+  cautions:
+    - Sin los datos del semestre no se presenta un importe como validado.
+  official_sources:
+    - https://www.arca.gob.ar/casasparticulares/categorias-y-remuneraciones/requisitos.asp
+  last_verified_at: "2026-11-09"
+  ui_presence_verified: false
+
+- canonical_name: horas_extra
+  display_name: Horas extra
+  aliases: [horas extra, horas extras, horas extraordinarias, recargo 50, recargo 100]
+  plain_explanation: >-
+    Horas trabajadas por encima de la jornada pactada. Llevan un recargo del 50 % o del 100 %
+    según el día y horario, como define la norma.
+  required_inputs: [cantidad de horas extra, tipo de día/horario, valor hora]
+  general_calculation: Horas × valor hora × 1,5 (50 %) o × 2 (100 %).
+  remunerative_classification_if_verified: remunerativo
+  show_in_arca_when: Si las tuvo; la ubicación exacta en ARCA debe confirmarse con lo que ves en pantalla.
+  cautions:
+    - Confirmá que sean realmente extraordinarias y no parte de la jornada pactada.
+  official_sources:
+    - https://arca.gob.ar/casasparticulares/categorias-y-remuneraciones/lugar-y-plazo.asp
+  last_verified_at: "2026-11-09"
+  ui_presence_verified: false
+
+- canonical_name: sumas_no_remunerativas
+  display_name: Sumas no remunerativas
+  aliases: [suma no remunerativa, bono, suma extraordinaria, suma fija]
+  plain_explanation: >-
+    Montos que fija la Comisión Nacional de Trabajo en Casas Particulares para meses
+    determinados y que no generan aportes. Algunas son por única vez y no se repiten.
+  required_inputs: [mes de devengamiento, norma que la fija, si es por única vez o se incorpora al básico]
+  general_calculation: Según la norma del mes (importe fijo o por hora).
+  remunerative_classification_if_verified: no_remunerativo
+  show_in_arca_when: Solo en el mes que la norma indica.
+  cautions:
+    - Una suma por única vez de un mes no se replica en meses posteriores.
+    - Si luego se incorpora al básico, no sumar el bono anterior al mismo tiempo.
+  official_sources:
+    - https://www.argentina.gob.ar/normativa/nacional/norma-429627/texto
+  last_verified_at: "2026-11-09"
+  ui_presence_verified: false
+
+- canonical_name: viaticos
+  display_name: Viáticos / reintegro de gastos
+  aliases: [viáticos, viaticos, reintegro, gastos de transporte, colectivo]
+  plain_explanation: >-
+    Lo que le pagás para cubrir gastos (por ejemplo, transporte). Puede ser un reintegro de gastos
+    o un componente salarial, y eso cambia su tratamiento.
+  required_inputs: [importe, si es reintegro con comprobantes o pago fijo]
+  general_calculation: No se suma al básico sin verificar su tratamiento.
+  remunerative_classification_if_verified: depende_del_caso
+  show_in_arca_when: No se asume un campo «Viáticos»; confirmá con el texto visible en ARCA.
+  cautions:
+    - No presumas que existe un campo llamado «Viáticos» en el formulario.
+  official_sources: []
+  last_verified_at: "2026-11-09"
+  ui_presence_verified: false
+
+- canonical_name: adicionales_y_descuentos
+  display_name: Adicionales y Descuentos
+  aliases: [adicionales y descuentos, adicionales, descuentos, otros adicionales]
+  plain_explanation: >-
+    Sección donde se agregan conceptos que no calcula ARCA automáticamente (sumas, otros
+    adicionales o descuentos). Solo se cargan los que correspondan y estén verificados.
+  required_inputs: [nombre exacto de la opción que ves, importe verificado]
+  general_calculation: Depende del concepto.
+  remunerative_classification_if_verified: depende_del_concepto
+  show_in_arca_when: Durante la generación del recibo, después de revisar los importes sugeridos.
+  cautions:
+    - El menú concreto no está documentado exhaustivamente; no se inventan nombres de opciones.
+  official_sources:
+    - https://servicioscf.arca.gob.ar/publico/sitio/contenido/novedad/ver.aspx?id=5978
+  last_verified_at: "2026-11-09"
+  ui_presence_verified: true

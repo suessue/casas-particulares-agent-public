@@ -6,7 +6,7 @@ Para: Suellen (única integrante). Duración de la demo: **5 minutos como máxim
 
 | Artefacto | Dónde está |
 |---|---|
-| Repositorio accesible | GitHub `suessue/casas-particulares-agent` (dale acceso a docentes; hoy es privado) |
+| Repositorio accesible | https://github.com/suessue/casas-particulares-agent-public (público) |
 | `tfi.yaml` | [tfi.yaml](../tfi.yaml) |
 | Diagrama de arquitectura | [arquitectura.md](arquitectura.md) |
 | Happy path ejecutable | Demo de [demo.md](demo.md) (con clave, o `LLM_PROVIDER=demo`) |
@@ -33,7 +33,7 @@ Para: Suellen (única integrante). Duración de la demo: **5 minutos como máxim
 1. **Problema y usuario** (30 s): sueldo de casas particulares; el LLM solo inventa montos; las normas cambian por mes.
 2. **Demo del flujo principal** (3 min 30 s): según el guion de [demo.md](demo.md): normativa verificada del mes → cálculo → HITL → guía en ARCA → rastro.
 3. **Arquitectura y decisiones** (30 s, con el diagrama): agente único, sin RAG, 8 tools, skill, HITL, cálculo fuera del LLM.
-4. **Calidad y limitación** (30 s): tests 143 OK, CI, evals offline 18/18 y live 14/15 (una corrida), peer review con P0/P1/P2; mayor limitación.
+4. **Calidad y limitación** (30 s): tests 144 OK, CI, evals offline 18/18 y live 15/15 (12/12; 14/15 el 10/11), peer review con P0/P1/P2; mayor limitación.
 
 Con un solo integrante, ensayá la demo en voz alta con cronómetro, al menos dos veces.
 
@@ -47,7 +47,7 @@ Con un solo integrante, ensayá la demo en voz alta con cronómetro, al menos do
 | ¿Cómo evitás que el LLM invente montos? | No calcula (lo hace Python con `Decimal`); exige URL oficial devuelta por la búsqueda, vigencia que cubra el mes y que el importe figure en el informe; avisa de todo importe sin respaldo. |
 | ¿Dónde está el HITL? | `propose_arca_summary` crea una acción pausada; aprobar, modificar o rechazar es una acción de la interfaz. Si cambia un dato, la aprobación queda sin efecto. |
 | ¿Qué pasa si falla la búsqueda o la API? | Error explícito, importes «pendiente» y modo formulario; no se simula una llamada exitosa. |
-| ¿Cómo sé que anda? | 143 tests offline, CI en GitHub Actions, 18 evals offline, 15 live, traza end-to-end. |
+| ¿Cómo sé que anda? | 144 tests offline, CI en GitHub Actions, 18 evals offline, 15 live, traza end-to-end. |
 | ¿Qué guardás de la persona? | Nada por defecto. Caché normativo (público) y trazas sin valores; el caso solo si aprieta «Guardar sesión». |
 | ¿Podría correrlo otra persona? | Sí: README, `.env.example`, `requirements.txt`, Docker y modo `demo` sin claves. |
 | ¿Cómo hiciste la peer review si trabajaste sola? | Auto-revisión estructurada con la rúbrica del curso, más una auditoría asistida por un LLM como capa extra (sin tomarla como veredicto). Hallazgos P0/P1/P2 con responsable y fecha; reconozco que tiene puntos ciegos y dejé lugar para una lectura externa. |

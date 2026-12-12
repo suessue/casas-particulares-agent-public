@@ -38,7 +38,7 @@ El proyecto lo hizo una sola persona, así que la revisión es una **auto-revisi
 | 1 | P0 | La demo dependía de una clave de API y de red: sin ellas el chat no funcionaba (sin plan B ni versión pública) | Suellen | 14/11/2026 | ✅ Resuelto: proveedor `demo` (`src/llm/demo_provider.py`) + test |
 | 2 | P0 | Faltaban `tfi.yaml`, trayecto, bloqueos, matriz requisito-evidencia y quality gates con umbrales | Suellen | 14/11/2026 | ✅ Resuelto: `tfi.yaml`, [ENTREGA.md](ENTREGA.md) |
 | 3 | P0 | Sin traza end-to-end narrada ni guion cronometrado de ≤ 5 min con plan B | Suellen | 14/11/2026 | ✅ Resuelto: [TRAZA.md](TRAZA.md), [demo.md](demo.md) |
-| 4 | P0 | Documentos en inglés y mezcla de español neutro y argentino | Suellen | 14/11/2026 | ✅ Resuelto: traducidos y normalizados |
+| 4 | P0 | Documentos en inglés (`ONBOARDING.md`, `COSTS.md`) y mezcla de español neutro y argentino | Suellen | 14/11/2026 | ✅ Resuelto: traducidos y normalizados |
 | 5 | P1 | Evals live con una sola corrida; un caso (`budget_missing_data`) se relajó después sin repetir la corrida | Suellen | 18/11/2026 | ⏳ Repetir 3 corridas y reportar la variación |
 | 6 | P1 | Proveedores OpenAI y Gemini sin medir (CA-10 y CA-19 sin prueba real) | Suellen | 18/11/2026 | ⏳ Pendiente |
 | 7 | P1 | Imagen Docker sin construir ni probar | Suellen | 17/11/2026 | ⏳ Pendiente |

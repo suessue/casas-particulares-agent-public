@@ -2,7 +2,9 @@
 
 Este documento reúne lo que se pide para la revisión (clínica / defensa) de la Clase 16 y dice **dónde está la evidencia de cada punto**. Última actualización: 14/11/2026.
 
-- Repositorio: <https://github.com/suessue/casas-particulares-agent> (hoy **privado**; ver «Evaluable vs. público»).
+- Repositorio público: <https://github.com/suessue/casas-particulares-agent-public> (el repositorio de trabajo es privado; ver «Evaluable vs. público»).
+- Documento PDF del TFI: [entrega/TFI-Asistente-Sueldos-Casas-Particulares.pdf](entrega/TFI-Asistente-Sueldos-Casas-Particulares.pdf); video de respaldo: [entrega/demo-agente.mp4](entrega/demo-agente.mp4).
+- Corrección del 12/12: la firma de aprobación distinguía `5000` de `5000.0` y la tarjeta HITL del chat se invalidaba sola; ahora se normalizan los decimales (test de regresión en `tests/test_hitl.py`).
 - Configuración del proyecto: [`tfi.yaml`](../tfi.yaml).
 - Guía para presentar: [GUIA_PRESENTACION.md](GUIA_PRESENTACION.md).
 
@@ -40,11 +42,11 @@ Flujo: *pedido → el agente pregunta lo que falta → busca normativa del mes �
 
 | # | Requisito del TFI | Evidencia (archivo) | Cómo se comprueba | Resultado |
 |---|---|---|---|---|
-| 1 | Capacidad agéntica: ≥ 2 tools, decisión dinámica, validación, errores | `src/agent.py` (8 tools, lista blanca, Pydantic) | `tests/test_agent.py`, evals | 143 tests OK |
+| 1 | Capacidad agéntica: ≥ 2 tools, decisión dinámica, validación, errores | `src/agent.py` (8 tools, lista blanca, Pydantic) | `tests/test_agent.py`, evals | 144 tests OK |
 | 2 | Skill reutilizable | `src/skills/payroll_casas_particulares/` (`SKILL.md` + 6 procedimientos) | `tests/test_skill_store_tracing.py` | OK |
 | 3 | Estado y memoria con persistencia básica | `AgentSession`, `src/memory/store.py` (caché, trazas, checkpoint opt-in) | `test_skill_store_tracing`, `test_logging_traces` | OK |
 | 4 | Human-in-the-Loop | `src/hitl.py`, `src/approval.py`, tarjeta en `app.py` | `tests/test_hitl.py`, evals `hitl_*` | OK |
-| 5 | Integración externa | `src/research.py`, `src/llm/*` (búsqueda web real, 3 proveedores) | `pytest -m integration` (con clave), evals live | live 14/15 (1 corrida, Anthropic) |
+| 5 | Integración externa | `src/research.py`, `src/llm/*` (búsqueda web real, 3 proveedores) | `pytest -m integration` (con clave), evals live | live 14/15 (10/11) y 15/15 (12/12), Anthropic |
 | 6 | Interfaz accesible | `app.py` (Streamlit) | `tests/test_app.py` (AppTest) | OK |
 | 7 | Ejecución reproducible | `README.md`, `.env.example`, `requirements.txt`, `Dockerfile`, `docker-compose.yml`, modo `demo` | Clonar y correr con `LLM_PROVIDER=demo` (sin clave) | OK (imagen Docker: pendiente de verificar, ver §8) |
 | 8 | Evidencia de calidad | `tests/`, `evals/`, `.github/workflows/tests.yml`, rastro y logs | CI en cada push/PR | offline 18/18 |
@@ -66,9 +68,9 @@ Cada gate tiene un umbral y un comando; la entrega se considera lista solo si to
 
 | Gate | Umbral | Comando | Estado al 14/11/2026 |
 |---|---|---|---|
-| Tests offline | 100 % en verde (sin clave ni red) | `python -m pytest` | ✅ 143 OK, 2 de integración excluidos |
+| Tests offline | 100 % en verde (sin clave ni red) | `python -m pytest` | ✅ 144 OK, 2 de integración excluidos |
 | Evals offline | 18/18 casos | `python -m evals.run_evals --mode offline` | ✅ 18/18 |
-| Evals live | ≥ 90 % éxito de tarea y ≥ 85 % selección de herramientas | `python -m evals.run_evals --mode live` (cuesta tokens) | ⚠️ 93 % / 92 % en **una** corrida; repetir antes de defender |
+| Evals live | ≥ 90 % éxito de tarea y ≥ 85 % selección de herramientas | `python -m evals.run_evals --mode live` (cuesta tokens) | ✅ 100 % / 100 % el 12/12 (15/15); 93 % / 92 % el 10/11. Dos corridas válidas; repetir más veces si hay saldo |
 | CI | Suite offline en verde en cada push y PR | `.github/workflows/tests.yml` | ✅ |
 | Cero secretos en el repo | Ningún patrón de clave en archivos versionados ni en el historial | `git grep -nE "sk-ant-\|AIza\|sk-[A-Za-z0-9]{20}"` | ✅ |
 | Sin datos personales | Solo datos sintéticos en tests, evals y docs | Revisión + `tests/test_privacy.py` | ✅ |
@@ -80,8 +82,8 @@ Cada gate tiene un umbral y un comando; la entrega se considera lista solo si to
 |---|---|---|---|
 | B1 | Fecha y plataforma de entrega no definidas en el material | Organización | Confirmar con docentes |
 | B2 | Prueba real con Gemini (CA-10, CA-19) sin hacer | Un proveedor sin medir | Correr `pytest -m integration` con clave de Gemini |
-| B3 | Construcción de la imagen Docker no verificada | Camino A del README | `docker compose up --build` en una máquina limpia |
-| B4 | Evals live: una sola corrida y un caso relajado después | Calidad del LLM no concluyente | Repetir 3 corridas y reportar la variación |
+| B3 | Construcción de la imagen Docker no verificada (el 12/12 falló por un error de certificados SSL de la red local al bajar de PyPI, no del Dockerfile) | Camino A del README | `docker compose up --build` desde otra red o máquina |
+| B4 | Evals live: 2 corridas válidas (14/15 y 15/15); 2 más del 12/12 abortadas por falta de saldo | Calidad del LLM no concluyente | Repetir con saldo y reportar la variación |
 | B5 | La peer review es una auto-revisión estructurada con rúbrica y apoyo de un LLM (el proyecto es individual) | Puntos ciegos propios | Cruzar con la rúbrica de la Clase 12 y, si se puede, sumar una lectura externa en [PEER_REVIEW.md](PEER_REVIEW.md) |
 
 ## 9. Decisión de trayecto
@@ -99,7 +101,7 @@ Cada gate tiene un umbral y un comando; la entrega se considera lista solo si to
 | Contenido | Todo el repo, evals live, resultados completos | Mismo código, `LLM_PROVIDER=demo`, datos y normativa **ficticios** |
 | Claves | Cada quien usa las suyas en `.env` (nunca versionadas) | Sin claves: el modo `demo` no las necesita |
 | Datos personales | Ninguno real en el repo (CUIL/mail de prueba sintéticos) | Ídem |
-| Estado | Repositorio privado | Antes de hacerlo público: rotar las claves locales, revisar `evals/resultados/` y `git log` |
+| Estado | Repositorio público (`casas-particulares-agent-public`) | Historial revisado: sin claves |
 
 ## 12. Mapa del checklist de la Clase 16
 

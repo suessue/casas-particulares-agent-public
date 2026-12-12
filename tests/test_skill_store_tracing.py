@@ -13,6 +13,23 @@ from .helpers import OFFICIAL, ctx
 
 
 # ------------------------------------------------------------------ skill
+def test_skill_loads_metadata_and_procedures():
+    s = load_skill()
+    assert s["meta"]["name"] == "payroll-casas-particulares"
+    for proc in ("presupuestar_mes", "liquidar_mes", "acompanar_arca", "comparar_sugerencia_arca",
+                 "caso_sin_fuente", "aprobar_valores"):
+        assert proc in procedure_names()
+    assert "Skill activa" in skill_prompt()
+
+
+def test_use_skill_progressive_disclosure():
+    out = use_skill("Liquidar mes")
+    assert out["found"] and "calculate_payroll" in out["instructions"]
+    miss = use_skill("inexistente")
+    assert miss["found"] is False and "liquidar_mes" in miss["available"]
+
+
+# ------------------------------------------------------------------ persistencia
 def result(status, checked_at, period="2026-11"):
     return ResearchResult(period=period, context_key=["k"], status=status, checked_at=checked_at, search_performed=True)
 

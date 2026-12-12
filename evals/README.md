@@ -35,6 +35,6 @@ python -m evals.run_evals --mode live      # LLM y búsqueda reales (usa la API 
 | Modo | Resultado | Qué significa |
 |---|---|---|
 | offline | **18/18** (14/11/2026) — [resultados/ultimo-offline.md](resultados/ultimo-offline.md) | Valida el backend y las barreras de seguridad. **No** mide la selección de herramientas de un LLM real |
-| live | **14/15** con `anthropic:claude-sonnet-5-5` (10/11/2026; éxito de tarea 93 %, selección de herramientas 92 %) — [resultados/ultimo-live.md](resultados/ultimo-live.md) | Una sola corrida y un solo proveedor. El caso que falló se relajó después sin repetir la corrida. OpenAI y Gemini sin medir |
+| live | **15/15** el 12/12/2026 (éxito 100 %, selección 100 %) y 14/15 el 10/11/2026 (93 % / 92 %), con `anthropic:claude-sonnet-5-5` — [resultados/ultimo-live.md](resultados/ultimo-live.md) | Dos corridas válidas y un solo proveedor. El caso que falló el 10/11 se relajó y el 12/12 pasó. Otras dos corridas del 12/12 se abortaron por falta de saldo y no cuentan. OpenAI y Gemini sin medir |
 
 Los archivos `resultados/*.json` son las corridas crudas, con el rastro de cada caso (sin importes).

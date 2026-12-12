@@ -48,6 +48,26 @@ def test_ca14_automation_requests():
     assert not is_automation_request("¿Qué significa antigüedad?")
 
 
+def test_glossary_schema_and_no_unverified_ui_claims():
+    entries = load_glossary()
+    names = {e["canonical_name"] for e in entries}
+    for required in ("remuneracion_basica", "cantidad_horas", "modalidad", "antiguedad", "zona_desfavorable",
+                     "sac", "horas_extra", "sumas_no_remunerativas", "viaticos", "adicionales_y_descuentos"):
+        assert required in names
+    viat = next(e for e in entries if e["canonical_name"] == "viaticos")
+    assert viat["ui_presence_verified"] is False
+
+
+def test_ca07_explain_antiguedad_with_period_facts():
+    f = fact(Concept.SENIORITY_PCT_PER_YEAR, "1", "2026-01", unit="pct")
+    out = explain_arca_concept("¿qué es antigüedad?", "2026-11", [f])
+    assert out["found"] and out["name"] == "Antigüedad"
+    assert out["period_facts"][0]["source_url"].startswith("https://")
+    assert "fecha de ingreso" in out["required_inputs"]
+    out2 = explain_arca_concept("antigüedad", "2026-11", [])
+    assert "No hay datos normativos verificados" in out2["period_facts_note"]
+
+
 def test_unknown_concept_asks_exact_text():
     out = explain_arca_concept("Plus por presentismo especial XYZ")
     assert out["found"] is False and "texto exacto" in out["message"]

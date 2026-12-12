@@ -1,6 +1,6 @@
 # Arquitectura
 
-Este documento es el resumen: diagrama, componentes y decisiones principales. La especificación del producto, en el [PRD](PRD.md).
+Este documento es el resumen: diagrama, componentes y decisiones principales. La explicación larga de cada decisión está en la [guía de onboarding](ONBOARDING.md); la especificación del producto, en el [PRD](PRD.md).
 
 ## Diagrama
 
