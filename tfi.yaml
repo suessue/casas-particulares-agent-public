@@ -1,6 +1,6 @@
 # Configuración preliminar del TFI — ver docs/ENTREGA.md
 proyecto:
-  nombre: Asistente de Sueldos de Casas Particulares
+  nombre: Asistente de Cálculo para Sueldos de Trabajadores de Casas Particulares
   resumen: >
     Agente de IA que presupuesta y liquida el sueldo de personal de casas particulares,
     verifica la normativa del mes en fuentes oficiales y guía la carga manual en ARCA.

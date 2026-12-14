@@ -1,4 +1,4 @@
-# PRD — Asistente de Sueldos de Casas Particulares
+# PRD — Asistente de Cálculo para Sueldos de Trabajadores de Casas Particulares
 
 **Versión:** 3.1 — alineada con la implementación y con las pautas del TFI (AI Agent Developer, ITBA)
 **Fecha:** 10/11/2026

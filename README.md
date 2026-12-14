@@ -1,4 +1,4 @@
-# 1. Asistente de Sueldos de Casas Particulares
+# 1. Asistente de Cálculo para Sueldos de Trabajadores de Casas Particulares
 
 Agente de IA que ayuda a presupuestar y liquidar el sueldo de personal de casas particulares en Argentina, verifica la normativa **del mes elegido** en fuentes oficiales y acompaña a la persona mientras carga el recibo, de forma manual, en ARCA.
 

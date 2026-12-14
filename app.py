@@ -1,4 +1,4 @@
-"""Asistente de Sueldos de Casas Particulares — app Streamlit de una sola página.
+"""Asistente de Cálculo para Sueldos de Trabajadores de Casas Particulares — app Streamlit de una sola página.
 
 El caso y el chat viven en st.session_state y se pierden al cerrar, salvo que la persona
 apriete «Guardar sesión». La normativa verificada (pública) y las trazas sin valores se
@@ -37,7 +37,7 @@ from src.schemas import CaseContext, Inputs, LineStatus, ResearchStatus
 load_dotenv()
 configure_logging()
 log = get_logger("app")
-st.set_page_config(page_title="Sueldos de Casas Particulares", page_icon="🏠", layout="wide")
+st.set_page_config(page_title="Asistente de Cálculo para Sueldos de Trabajadores de Casas Particulares", page_icon="🏠", layout="wide")
 
 # Mismas listas cerradas que usa el agente: lo que entiende el chat siempre existe en la ficha.
 CATEGORIES = list(catalog.CATEGORIES)
@@ -642,7 +642,7 @@ def main() -> None:
     restore_hidden_widgets()
     ss = st.session_state
 
-    st.title("🏠 Asistente de Sueldos de Casas Particulares")
+    st.title("🏠 Asistente de Cálculo para Sueldos de Trabajadores de Casas Particulares")
     st.caption("Calcula, explica y te acompaña mientras cargás el recibo en ARCA. No entra a ARCA ni opera por vos.")
     st.info("Aviso: los mensajes del chat y los datos del caso (sin datos personales) se envían a un proveedor externo de IA. "
             "No ingreses nombres, CUIT/CUIL, domicilios ni tu Clave Fiscal.", icon="🔒")
