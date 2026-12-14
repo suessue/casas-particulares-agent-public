@@ -3,7 +3,6 @@
 Este documento reúne lo que se pide para la revisión (clínica / defensa) de la Clase 16 y dice **dónde está la evidencia de cada punto**. Última actualización: 14/11/2026.
 
 - Repositorio público: <https://github.com/suessue/casas-particulares-agent-public> (el repositorio de trabajo es privado; ver «Evaluable vs. público»).
-- Documento PDF del TFI: [entrega/TFI-Asistente-Sueldos-Casas-Particulares.pdf](entrega/TFI-Asistente-Sueldos-Casas-Particulares.pdf); video de respaldo: [entrega/demo-agente.mp4](entrega/demo-agente.mp4).
 - Corrección del 12/12: la firma de aprobación distinguía `5000` de `5000.0` y la tarjeta HITL del chat se invalidaba sola; ahora se normalizan los decimales (test de regresión en `tests/test_hitl.py`).
 - Configuración del proyecto: [`tfi.yaml`](../tfi.yaml).
 - Guía para presentar: [GUIA_PRESENTACION.md](GUIA_PRESENTACION.md).

@@ -46,8 +46,6 @@ Especificación completa del producto: [docs/PRD.md](docs/PRD.md) (v3.1).
 
 ¿Primera vez en el repositorio? Empezá por la [guía de onboarding](docs/ONBOARDING.md), que explica cada decisión de arquitectura. Para saber cuánto costaría mantenerlo publicado, ver [docs/COSTS.md](docs/COSTS.md). 
 
-Documento de entrega en PDF: [docs/entrega/TFI-Asistente-Sueldos-Casas-Particulares.pdf](docs/entrega/TFI-Asistente-Sueldos-Casas-Particulares.pdf). Video de la demo (modo demo, voz sintética es-AR): [docs/entrega/demo-agente.mp4](docs/entrega/demo-agente.mp4).
-
 Para la revisión del TFI: [paquete de entrega](docs/ENTREGA.md) (alcance, Must / Won't now, matriz requisito-evidencia, quality gates, bloqueos, trayecto), [`tfi.yaml`](tfi.yaml), [traza end-to-end](docs/TRAZA.md), [peer review](docs/PEER_REVIEW.md), [guion de demo con plan B](docs/demo.md) y [guía de presentación](docs/GUIA_PRESENTACION.md).
 
 ```mermaid
